@@ -91,6 +91,9 @@
                     <span class="w-2 h-2 rounded-full bg-teal-500"></span>
                     Maturitní okruh • Arduino / ESP8266 / ESP32
                 </div>
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900">23. Programování IoT zařízení</h1>
+                <p class="text-slate-600 text-base sm:text-lg">Jazyk, struktura programu, datové typy, řízení běhu, práce s piny, funkce, knihovny a nastavení IDE – s interaktivní laboratoří a minitestíkem.</p>
+            </div>
             <!-- Přehledná mřížka všech 9 podbodů s jednotnou úrovní zpracování -->
             <div class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -262,6 +265,7 @@
                 </div>
             </div>
 
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Doplnění k tématu</p><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded">Kompilace</span><h3 class="font-bold text-slate-900">Cesta od .ino k čipu</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li><code class="bg-slate-100 px-1 rounded">.ino</code> → preprocesor → kompilátor (avr-gcc / xtensa-gcc) → linker → <code class="bg-slate-100 px-1 rounded">.hex</code> / <code class="bg-slate-100 px-1 rounded">.bin</code></li><li>Upload zapíše binárku do Flash paměti přes bootloader</li><li>Křížová kompilace: překládá se na PC, ale pro jiný čip (AVR, ESP)</li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded">Framework</span><h3 class="font-bold text-slate-900">Arduino core + Wiring</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Core dodává <code class="bg-slate-100 px-1 rounded">main()</code>, <code class="bg-slate-100 px-1 rounded">pinMode()</code>, <code class="bg-slate-100 px-1 rounded">millis()</code>… pro konkrétní čip</li><li>Stejný kód obvykle běží na Uno i ESP, rozdíly řeší core desky</li><li>Alternativa: ESP-IDF (nativní framework Espressif)</li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded">Další jazyky</span><h3 class="font-bold text-slate-900">Co ještě existuje</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>CircuitPython, Lua (NodeMCU), JavaScript (Espruino), Rust</li><li>MicroPython se překládá do bytecode, který běží ve virtuálním stroji na čipu</li><li>Volba: výkon a paměť čipu × rychlost vývoje</li></ul></div></div>
         </div>
     </section>
 
@@ -408,6 +412,7 @@
                 </div>
 
             </div>
+        <div class="rounded-2xl bg-slate-900 text-white p-5 flex flex-col md:flex-row md:items-center gap-3"><span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-bold shrink-0">Tahák na zkoušku</span><p class="text-sm">setup() proběhne jednou po startu či resetu, loop() pořád dokola; main() je skrytý v Arduino core.</p></div><p class="text-xs font-bold uppercase tracking-wider text-slate-400">Doplnění k tématu</p><div class="grid grid-cols-1 md:grid-cols-2 gap-5"><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded">Pravidla</span><h3 class="font-bold text-slate-900">Pořadí je konvence, ne povinnost</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li><code class="bg-slate-100 px-1 rounded">setup()</code> a <code class="bg-slate-100 px-1 rounded">loop()</code> jsou povinné, jinak linker hlásí chybu</li><li>Funkce mohou být i jinde, jen musí být deklarované před použitím (IDE prototypy doplní)</li><li>Kód lze rozdělit do více záložek <code class="bg-slate-100 px-1 rounded">.ino</code> – IDE je spojí do jednoho <code class="bg-slate-100 px-1 rounded">.cpp</code></li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded">Zápis</span><h3 class="font-bold text-slate-900">Komentáře a preprocesor</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li><code class="bg-slate-100 px-1 rounded">//</code> jednořádkový, <code class="bg-slate-100 px-1 rounded">/* … */</code> blokový komentář</li><li>Řádky s <code class="bg-slate-100 px-1 rounded">#</code> (<code class="bg-slate-100 px-1 rounded">#include</code>, <code class="bg-slate-100 px-1 rounded">#define</code>) zpracuje preprocesor před překladem</li><li>Příkazy končí středníkem, bloky jsou ve složených závorkách</li></ul></div></div>
         </div>
     </section>
 
@@ -461,7 +466,7 @@
                                     </tr>
                                     <tr>
                                         <td class="py-2.5 px-4 font-mono font-bold text-teal-700">int / int32_t</td>
-                                        <td class="py-2.5 px-4 font-mono">2 B / 4 B*</td>
+                                        <td class="py-2.5 px-4 font-mono">2 B (Uno) / 4 B (ESP)</td>
                                         <td class="py-2.5 px-4"><strong>Arduino Uno (16-bit):</strong> -32 768 až 32 767 (2 B).<br><strong>ESP32 / ARM (32-bit):</strong> ±2,14 mld. (4 B). Přesnou šířku zaručí <code class="bg-slate-100 px-1 rounded">int16_t</code> / <code class="bg-slate-100 px-1 rounded">int32_t</code>.</td>
                                     </tr>
                                     <tr>
@@ -551,6 +556,7 @@
                 </div>
 
             </div>
+        <div class="rounded-2xl bg-slate-900 text-white p-5 flex flex-col md:flex-row md:items-center gap-3"><span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-bold shrink-0">Tahák na zkoušku</span><p class="text-sm">Volíme nejmenší vhodný typ; čas z millis() patří do unsigned long, protože int by přetekl za 32,7 s.</p></div><p class="text-xs font-bold uppercase tracking-wider text-slate-400">Doplnění k tématu</p><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded">Další typy</span><h3 class="font-bold text-slate-900">Co v tabulce chybí</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li><code class="bg-slate-100 px-1 rounded">short</code> 2 B, <code class="bg-slate-100 px-1 rounded">long</code> 4 B (i <code class="bg-slate-100 px-1 rounded">unsigned</code>), <code class="bg-slate-100 px-1 rounded">uint16_t</code> / <code class="bg-slate-100 px-1 rounded">uint32_t</code> s pevnou šířkou</li><li><code class="bg-slate-100 px-1 rounded">double</code>: na AVR 4 B (jako float), na ESP 8 B</li><li>Pole (<code class="bg-slate-100 px-1 rounded">int pole[5]</code>), <code class="bg-slate-100 px-1 rounded">struct</code> a <code class="bg-slate-100 px-1 rounded">enum</code> pro seskupení dat a stavů</li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded">Viditelnost</span><h3 class="font-bold text-slate-900">Globální vs. lokální</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Globální: viditelná všude, žije po celou dobu běhu a trvale zabírá SRAM</li><li>Lokální: jen uvnitř funkce či bloku, po skončení zaniká (kromě <code class="bg-slate-100 px-1 rounded">static</code>)</li><li>Čím méně globálních proměnných, tím přehlednější kód</li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded">Úspora RAM</span><h3 class="font-bold text-slate-900">Texty ve Flash</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Řetězce v <code class="bg-slate-100 px-1 rounded">Serial.print(&quot;…&quot;)</code> zabírají na AVR SRAM</li><li>Makro <code class="bg-slate-100 px-1 rounded">F(&quot;text&quot;)</code> je uloží do Flash (<code class="bg-slate-100 px-1 rounded">PROGMEM</code>)</li><li>Na ESP je paměti víc, ale pořád je omezená</li></ul></div></div>
         </div>
     </section>
 
@@ -635,6 +641,7 @@
 <span class="text-sky-400">void</span> <span class="text-teal-300">setup</span>() {
   <span class="text-slate-400">// Pin LED_PIN musí být předem nastaven jako OUTPUT v setup()</span>
   pinMode(LED_PIN, OUTPUT);
+  pinMode(BTN, INPUT_PULLUP); <span class="text-slate-400">// tlačítko spínané proti GND</span>
 }
 
 <span class="text-sky-400">void</span> <span class="text-teal-300">loop</span>() {
@@ -649,6 +656,7 @@
                 </div>
 
             </div>
+        <div class="rounded-2xl bg-slate-900 text-white p-5 flex flex-col md:flex-row md:items-center gap-3"><span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-bold shrink-0">Tahák na zkoušku</span><p class="text-sm">delay() blokuje všechno ostatní, millis() ne – program jen porovnává uplynulý čas.</p></div><p class="text-xs font-bold uppercase tracking-wider text-slate-400">Doplnění k tématu</p><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded">Příkazy</span><h3 class="font-bold text-slate-900">break, continue, ?:</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li><code class="bg-slate-100 px-1 rounded">break</code> ukončí cyklus nebo větev switch, <code class="bg-slate-100 px-1 rounded">continue</code> přeskočí na další průchod</li><li>Podmíněný operátor: <code class="bg-slate-100 px-1 rounded">x = (t &gt; 30) ? 1 : 0;</code></li><li><code class="bg-slate-100 px-1 rounded">switch</code> pracuje s celými čísly a znaky, ne s textem (<code class="bg-slate-100 px-1 rounded">String</code>)</li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded">millis()</span><h3 class="font-bold text-slate-900">Přetečení času</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li><code class="bg-slate-100 px-1 rounded">millis()</code> přeteče po ~49,7 dne, ale <code class="bg-slate-100 px-1 rounded">ted - predchozi &gt;= interval</code> funguje správně i po přetečení (unsigned aritmetika)</li><li>Zápis <code class="bg-slate-100 px-1 rounded">ted &gt;= predchozi + interval</code> po přetečení selže</li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded">ESP</span><h3 class="font-bold text-slate-900">Watchdog a yield()</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li><code class="bg-slate-100 px-1 rounded">delay()</code> na ESP na pozadí předává řízení systému (<code class="bg-slate-100 px-1 rounded">yield()</code>), takže krátké čekání Wi-Fi ani WDT neruší</li><li>Dlouhý cyklus <code class="bg-slate-100 px-1 rounded">while</code> bez <code class="bg-slate-100 px-1 rounded">yield()</code> či <code class="bg-slate-100 px-1 rounded">delay(0)</code> může vyvolat restart čipu</li><li>Dlouhé čekání patří do neblokujícího kódu nebo stavového automatu</li></ul></div></div>
         </div>
     </section>
 
@@ -695,7 +703,7 @@
                             <span class="text-xs font-semibold text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded">Dvoustavová logika</span>
                         </div>
                         <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            <code class="font-bold text-slate-900">digitalWrite(pin, HIGH/LOW)</code> nastaví na výstupním pinu logickou úroveň odpovídající napájecímu napětí (<strong>5 V</strong> u Arduino Uno, <strong>3,3 V</strong> u ESP32) nebo <strong>0 V</strong> (GND).<br>
+                            <code class="font-bold text-slate-900">digitalWrite(pin, HIGH/LOW)</code> nastaví na výstupním pinu logickou úroveň odpovídající napájecímu napětí (<strong>5 V</strong> u Arduino Uno, <strong>3,3 V</strong> u ESP8266/ESP32 – tyto piny nejsou 5 V tolerantní) nebo <strong>0 V</strong> (GND).<br>
                             <code class="font-bold text-slate-900">digitalRead(pin)</code> přečte napěťovou úroveň na vstupu a vrátí hodnotu <code class="font-bold">HIGH</code> (1) nebo <code class="font-bold">LOW</code> (0).
                         </p>
                     </div>
@@ -748,6 +756,7 @@
                 </div>
 
             </div>
+        <div class="rounded-2xl bg-slate-900 text-white p-5 flex flex-col md:flex-row md:items-center gap-3"><span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-bold shrink-0">Tahák na zkoušku</span><p class="text-sm">Tlačítko na GND = INPUT_PULLUP a čte se LOW; piny ESP snesou jen 3,3 V.</p></div><p class="text-xs font-bold uppercase tracking-wider text-slate-400">Doplnění k tématu</p><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded">ESP8266 / ESP32</span><h3 class="font-bold text-slate-900">Napětí a ADC</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Logika je <strong>3,3 V</strong>, piny nejsou 5 V tolerantní – 5V signál přes dělič nebo převodník úrovní</li><li>ESP8266: jediný <code class="bg-slate-100 px-1 rounded">A0</code>, 10 bit (0–1023), holý čip měří 0–1 V (NodeMCU má dělič na ~3,3 V)</li><li>ESP32: 12 bit, ADC2 nelze použít při zapnuté Wi-Fi</li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded">Piny</span><h3 class="font-bold text-slate-900">Čísla pinů a PWM</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>NodeMCU: popisek <code class="bg-slate-100 px-1 rounded">D1</code> není číslo GPIO (D1 = GPIO5, D2 = GPIO4, D4 = GPIO2)</li><li>ESP8266: <code class="bg-slate-100 px-1 rounded">analogWrite()</code> má výchozí rozsah 0–1023</li><li>Uno: PWM mají jen piny označené ~ (3, 5, 6, 9, 10, 11)</li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded">Bezpečnost</span><h3 class="font-bold text-slate-900">Proud a zákmity</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Pin Uno snese doporučeně ~20 mA (max. 40 mA), ESP8266 jen kolem 12 mA – LED vždy s předřadným rezistorem</li><li>Motor či relé spínat přes tranzistor nebo driver, ne přímo z pinu</li><li>Tlačítko zákmituje (~5–20 ms): debouncing přes časový odstup (<code class="bg-slate-100 px-1 rounded">millis()</code>) nebo kondenzátor</li></ul></div></div>
         </div>
     </section>
 
@@ -843,6 +852,24 @@
 }</code></pre>
             </div>
 
+        <div class="rounded-2xl bg-slate-900 text-white p-5 flex flex-col md:flex-row md:items-center gap-3"><span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-bold shrink-0">Tahák na zkoušku</span><p class="text-sm">ISR je krátká a jen nastaví volatile příznak; zpracování proběhne v loop().</p></div><p class="text-xs font-bold uppercase tracking-wider text-slate-400">Doplnění k tématu</p><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded">Přerušení</span><h3 class="font-bold text-slate-900">Pravidla pro ISR</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Jen nastavit příznak a rychle skončit</li><li>Uvnitř nepoužívat <code class="bg-slate-100 px-1 rounded">delay()</code> ani <code class="bg-slate-100 px-1 rounded">Serial</code>; <code class="bg-slate-100 px-1 rounded">millis()</code> se v ISR nezvyšuje</li><li>Sdílené proměnné jako <code class="bg-slate-100 px-1 rounded">volatile</code> (podbod 3); na ESP musí mít ISR atribut <code class="bg-slate-100 px-1 rounded">IRAM_ATTR</code></li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded">Piny a režimy</span><h3 class="font-bold text-slate-900">attachInterrupt()</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Správně: <code class="bg-slate-100 px-1 rounded">attachInterrupt(digitalPinToInterrupt(pin), isr, FALLING)</code></li><li>Další režimy: <code class="bg-slate-100 px-1 rounded">LOW</code> a na některých deskách <code class="bg-slate-100 px-1 rounded">HIGH</code></li><li>Uno: přerušení jen na pinech 2 a 3; ESP: téměř všechny GPIO</li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded">Další funkce</span><h3 class="font-bold text-slate-900">Co se hodí</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li><code class="bg-slate-100 px-1 rounded">tone()</code> / <code class="bg-slate-100 px-1 rounded">noTone()</code> – tón pro bzučák; <code class="bg-slate-100 px-1 rounded">pulseIn()</code> – délka impulzu (HC-SR04)</li><li><code class="bg-slate-100 px-1 rounded">randomSeed()</code> k <code class="bg-slate-100 px-1 rounded">random()</code>; <code class="bg-slate-100 px-1 rounded">Serial.printf()</code> na ESP</li><li><code class="bg-slate-100 px-1 rounded">micros()</code> přeteče už za ~71 minut</li></ul></div></div><div class="rounded-2xl bg-slate-900 text-slate-100 overflow-hidden shadow-lg border border-slate-800"><div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 text-xs font-mono text-slate-400">preruseni_tlacitko.ino</div><pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto text-slate-200"><code>const uint8_t PIN_BTN = 2;
+volatile bool stisk = false;          // sdílená proměnná = volatile
+
+void IRAM_ATTR isr() {                // IRAM_ATTR jen na ESP, na Uno vynechat
+  stisk = true;                       // jen příznak, nic dalšího
+}
+
+void setup() {
+  pinMode(PIN_BTN, INPUT_PULLUP);
+  attachInterrupt(digitalPinToInterrupt(PIN_BTN), isr, FALLING);
+}
+
+void loop() {
+  if (stisk) {
+    stisk = false;
+    // zde proběhne vlastní zpracování (výpis, odeslání dat…)
+  }
+}</code></pre></div>
         </div>
     </section>
 
@@ -901,6 +928,10 @@
                         </div>
                         <pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto"><code><span class="text-purple-400">const int</span> VENTILATOR_PIN = <span class="text-amber-300">5</span>;
 
+<span class="text-sky-400">void</span> <span class="text-teal-300">setup</span>() {
+  pinMode(VENTILATOR_PIN, OUTPUT);
+}
+
 <span class="text-sky-400">void</span> <span class="text-teal-300">loop</span>() {
   <span class="text-sky-400">float</span> teplota, tlak;
   <span class="text-slate-400">// 1. Zavolání funkce s předáním odkazem (&amp;)</span>
@@ -931,6 +962,22 @@
                 </div>
 
             </div>
+        <div class="rounded-2xl bg-slate-900 text-white p-5 flex flex-col md:flex-row md:items-center gap-3"><span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-bold shrink-0">Tahák na zkoušku</span><p class="text-sm">Hodnotou = pracuje s kopií; odkazem (&) nebo ukazatelem = mění původní proměnnou.</p></div><p class="text-xs font-bold uppercase tracking-wider text-slate-400">Doplnění k tématu</p><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded">Deklarace</span><h3 class="font-bold text-slate-900">Prototyp vs. definice</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Deklarace (prototyp) říká kompilátoru jen hlavičku: <code class="bg-slate-100 px-1 rounded">float prumer(float a, float b);</code></li><li>Definice obsahuje tělo funkce a smí být jen jedna</li><li>IDE prototypy v <code class="bg-slate-100 px-1 rounded">.ino</code> doplňuje samo, v <code class="bg-slate-100 px-1 rounded">.cpp</code> / <code class="bg-slate-100 px-1 rounded">.h</code> je píšeme ručně</li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded">Parametry</span><h3 class="font-bold text-slate-900">Další způsoby předání</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Ukazatel (<code class="bg-slate-100 px-1 rounded">int *x</code>, volání <code class="bg-slate-100 px-1 rounded">f(&amp;cislo)</code>) je způsob z čistého C; reference <code class="bg-slate-100 px-1 rounded">&amp;</code> existuje jen v C++</li><li>Pole se předává vždy jako ukazatel, funkce tedy mění původní data</li><li>Výchozí hodnoty parametrů a přetěžování funkcí jsou vlastnosti C++</li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded">Rozsah</span><h3 class="font-bold text-slate-900">Lokální proměnné</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Proměnné uvnitř funkce jsou lokální a po návratu zanikají (kromě <code class="bg-slate-100 px-1 rounded">static</code>)</li><li>Funkce má dělat jednu věc a mít výstižný název</li><li>Rekurze se na malých čipech nedoporučuje (omezený zásobník)</li></ul></div></div><div class="rounded-2xl bg-slate-900 text-slate-100 overflow-hidden shadow-lg border border-slate-800"><div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 text-xs font-mono text-slate-400">deklarace_a_ukazatele.ino</div><pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto text-slate-200"><code>float prumer(float a, float b);        // deklarace (prototyp)
+void pridej(int *x);
+
+void loop() {
+  int pocet = 5;
+  float p = prumer(1.5, 2.5);          // volání funkce
+  pridej(&amp;pocet);                      // ukazatel: pocet je teď 6
+}
+
+float prumer(float a, float b) {       // definice (tělo funkce)
+  return (a + b) / 2;
+}
+
+void pridej(int *x) {                  // varianta z C: ukazatel místo &amp;
+  *x = *x + 1;
+}</code></pre></div>
         </div>
     </section>
 
@@ -999,7 +1046,7 @@
 <span class="text-purple-400">#include</span> <span class="text-emerald-300">&lt;DHT.h&gt;</span>
 
 <span class="text-slate-400">// KROK 2: Vytvoření instance (objektu) s parametry</span>
-<span class="text-sky-400">DHT</span> cidlo(<span class="text-amber-300">4</span>, DHT22); <span class="text-slate-400">// Pin D4, typ senzoru DHT22</span>
+<span class="text-sky-400">DHT</span> cidlo(<span class="text-amber-300">4</span>, DHT22); <span class="text-slate-400">// datový pin 4 (na ESP8266 číslo GPIO, ne popisek D4!), typ DHT22</span>
 
 <span class="text-sky-400">void</span> <span class="text-teal-300">setup</span>() {
   Serial.begin(<span class="text-amber-300">9600</span>);
@@ -1026,6 +1073,21 @@
                 </div>
 
             </div>
+        <div class="rounded-2xl bg-slate-900 text-white p-5 flex flex-col md:flex-row md:items-center gap-3"><span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-bold shrink-0">Tahák na zkoušku</span><p class="text-sm"><> = knihovny IDE, "" = soubory projektu; postup: #include → objekt → begin() → metody.</p></div><p class="text-xs font-bold uppercase tracking-wider text-slate-400">Doplnění k tématu</p><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded">Knihovny</span><h3 class="font-bold text-slate-900">Kde je najdeme</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Instalované knihovny jsou ve složce <code class="bg-slate-100 px-1 rounded">Arduino/libraries</code>, příklady v <em>Soubor → Příklady</em></li><li>Knihovna může mít závislosti (DHT od Adafruit potřebuje <em>Adafruit Unified Sensor</em>)</li><li>Hlavičky chrání před dvojím vložením <code class="bg-slate-100 px-1 rounded">#ifndef</code> nebo <code class="bg-slate-100 px-1 rounded">#pragma once</code></li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded">IoT knihovny</span><h3 class="font-bold text-slate-900">Nejčastější v praxi</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li><code class="bg-slate-100 px-1 rounded">ESP8266WiFi.h</code> / <code class="bg-slate-100 px-1 rounded">WiFi.h</code> – připojení k Wi-Fi</li><li><code class="bg-slate-100 px-1 rounded">PubSubClient</code> (MQTT), <code class="bg-slate-100 px-1 rounded">HTTPClient</code> (HTTP/REST)</li><li><code class="bg-slate-100 px-1 rounded">ArduinoJson</code> – práce s JSON; <code class="bg-slate-100 px-1 rounded">Wire.h</code> (I²C), <code class="bg-slate-100 px-1 rounded">SPI.h</code></li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-0.5 rounded">IoT provoz</span><h3 class="font-bold text-slate-900">Energie a aktualizace</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Úspora energie: deep sleep (<code class="bg-slate-100 px-1 rounded">ESP.deepSleep()</code> na ESP8266, <code class="bg-slate-100 px-1 rounded">esp_deep_sleep_start()</code> na ESP32)</li><li>Bezdrátová aktualizace firmwaru OTA (<code class="bg-slate-100 px-1 rounded">ArduinoOTA</code>)</li><li>Hesla a tokeny držet v <code class="bg-slate-100 px-1 rounded">secrets.h</code> mimo veřejný repozitář</li></ul></div></div><div class="rounded-2xl bg-slate-900 text-slate-100 overflow-hidden shadow-lg border border-slate-800"><div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 text-xs font-mono text-slate-400">wifi_pripojeni.ino</div><pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto text-slate-200"><code>#include &lt;ESP8266WiFi.h&gt;      // na ESP32: &lt;WiFi.h&gt;
+#include &quot;secrets.h&quot;          // WIFI_SSID a WIFI_PASS mimo hlavní kód
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin(WIFI_SSID, WIFI_PASS);
+  while (WiFi.status() != WL_CONNECTED) {   // čekání na připojení
+    delay(500);
+    Serial.print(&#x27;.&#x27;);
+  }
+  Serial.println(WiFi.localIP());
+}
+
+void loop() {
+}</code></pre></div>
         </div>
     </section>
 
@@ -1111,6 +1173,7 @@
                 </div>
             </div>
 
+        <div class="rounded-2xl bg-slate-900 text-white p-5 flex flex-col md:flex-row md:items-center gap-3"><span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-bold shrink-0">Tahák na zkoušku</span><p class="text-sm">Deska + port + baud musí sedět; pak Verify (kontrola a překlad) a Upload (zápis do Flash).</p></div><p class="text-xs font-bold uppercase tracking-wider text-slate-400">Doplnění k tématu</p><div class="grid grid-cols-1 md:grid-cols-3 gap-5"><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded">ESP v IDE</span><h3 class="font-bold text-slate-900">Přidání a výběr desky</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li><em>Předvolby → Další URL správce desek</em>: ESP8266 <code class="bg-slate-100 px-1 rounded">https://arduino.esp8266.com/stable/package_esp8266com_index.json</code>, ESP32 <code class="bg-slate-100 px-1 rounded">https://espressif.github.io/arduino-esp32/package_esp32_index.json</code></li><li>Pak ve Správci desek nainstalovat balíček a zvolit např. <em>NodeMCU 1.0 (ESP-12E Module)</em></li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded">Nahrávání</span><h3 class="font-bold text-slate-900">Když to nejde</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Zkontrolovat datový kabel, port a ovladač (CH340 / CP2102)</li><li>U ESP32 může být při nahrávání nutné držet tlačítko BOOT</li><li>Port je obsazený: zavřít Sériový monitor nebo jiný program, který ho používá</li></ul></div><div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm"><span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded">Sériový monitor</span><h3 class="font-bold text-slate-900">Nastavení</h3><ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside"><li>Baud rate musí odpovídat <code class="bg-slate-100 px-1 rounded">Serial.begin()</code></li><li>ESP8266 vypisuje při startu systémovou hlášku rychlostí 74880 bd, při jiné rychlosti se zobrazí nesmysly</li><li>Konec řádku (Newline / CR+LF) ovlivňuje čtení příkazů přes <code class="bg-slate-100 px-1 rounded">Serial.read()</code></li></ul></div></div>
         </div>
     </section>
 
@@ -1228,7 +1291,7 @@
 
                         <h3 class="text-xl font-bold text-slate-900">Seřaď správně bloky programu</h3>
                         <p class="text-xs sm:text-sm text-slate-600">
-                            Klikejte na bloky níže v pořadí, v jakém patří do validního souboru <code class="bg-slate-100 px-1 rounded">*.ino</code>.
+                            Klikejte na bloky níže v doporučeném pořadí přehledného souboru <code class="bg-slate-100 px-1 rounded">*.ino</code>.
                         </p>
 
                         <!-- Nabídka zamíchaných bloků -->
