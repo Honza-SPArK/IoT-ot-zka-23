@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>23. Programování IoT zařízení | Maturitní prezentace</title>
+    <!-- Načtení Tailwind CSS pro moderní responzivní design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Písma Inter a JetBrains Mono pro čistou typografii a ukázky kódu -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        code, pre, .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Interaktivní bloky v editoru kódu */
+        .code-block-interactive {
+            transition: all 0.2s ease;
+            border-left: 3px solid transparent;
+        }
+        .code-block-interactive:hover {
+            background-color: rgba(20, 184, 166, 0.14);
+            border-left-color: #14b8a6;
+        }
+        .code-block-active {
+            background-color: rgba(20, 184, 166, 0.22) !important;
+            border-left-color: #0d9488 !important;
+        }
+        /* Vlastní scrollbar pro horizontální navigaci */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-teal-100 selection:text-teal-900">
+
+    <!-- =====================================================================
+         HORNÍ NAVIGACE + INDIKÁTOR PRŮBĚHU ČTENÍ
+         ===================================================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm">
+        <!-- Indikátor postupu prezentací -->
+        <div class="w-full h-1 bg-slate-100">
+            <div id="scroll-progress" class="h-full bg-gradient-to-r from-teal-500 to-sky-600 transition-all duration-150" style="width: 0%"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-4">
+            <!-- Název okruhu vlevo -->
+            <a href="#uvod" class="flex items-center gap-2.5 font-bold text-slate-900 hover:text-teal-600 transition shrink-0">
+                <span class="w-7 h-7 rounded-lg bg-teal-600 text-white flex items-center justify-center text-xs font-extrabold shadow-sm">
+                    23
+                </span>
+                <span class="hidden md:inline text-sm">Programování IoT</span>
+            </a>
+
+            <!-- Rychlá navigace na všech 9 podbodů + laboratoř -->
+            <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1 text-xs font-medium">
+                <a href="#sekce-1" class="px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200/70 hover:bg-teal-100 transition shrink-0 font-semibold">1. Jazyk</a>
+                <a href="#sekce-2" class="px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200/70 hover:bg-teal-100 transition shrink-0 font-semibold">2. Struktura *.ino</a>
+                <span class="text-slate-300 px-1">|</span>
+                <a href="#sekce-3" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition shrink-0">3. Data</a>
+                <a href="#sekce-4" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition shrink-0">4. Řízení</a>
+                <a href="#sekce-5" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition shrink-0">5. I/O Piny</a>
+                <a href="#sekce-6" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition shrink-0">6. Std. funkce</a>
+                <a href="#sekce-7" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition shrink-0">7. Uživatelské fce</a>
+                <a href="#sekce-8" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition shrink-0">8. Knihovny</a>
+                <a href="#sekce-9" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition shrink-0">9. IDE</a>
+                <a href="#laborator" class="ml-1 px-3 py-1.5 rounded-lg bg-slate-900 text-white hover:bg-teal-600 transition shrink-0 font-semibold">
+                    Laboratoř & Test
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         ÚVODNÍ OBRAZOVKA (HERO + INTERAKTIVNÍ OSNOVA CELÉHO TÉMATU 23)
+         ===================================================================== -->
+    <section id="uvod" class="pt-28 pb-20 px-4 sm:px-6 bg-gradient-to-b from-white via-slate-50 to-slate-100/80 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto space-y-12">
+            
+            <!-- Nadpis a úvod -->
+            <div class="text-center max-w-3xl mx-auto space-y-5">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-50 border border-teal-200 text-teal-800 text-xs font-semibold tracking-wide uppercase">
+                    <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                    Maturitní okruh • Arduino / ESP8266 / ESP32
+                </div>
+            <!-- Přehledná mřížka všech 9 podbodů s jednotnou úrovní zpracování -->
+            <div class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-teal-700">
+                        <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+                        Kompletní osnova tématu 23
+                    </span>
+                    <span class="text-xs text-slate-400 font-mono">Kliknutím přejdete na daný slide</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    <a href="#sekce-1" class="group p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0">1</span>
+                        <div>
+                            <h2 class="font-bold text-sm text-slate-900 group-hover:text-teal-700">Programovací jazyk</h2>
+                            <p class="text-xs text-slate-600 mt-0.5">C/C++, Wiring, kompilace vs. interpretace.</p>
+                        </div>
+                    </a>
+
+                    <a href="#sekce-2" class="group p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0">2</span>
+                        <div>
+                            <h2 class="font-bold text-sm text-slate-900 group-hover:text-teal-700">Struktura kódu *.ino</h2>
+                            <p class="text-xs text-slate-600 mt-0.5">Anatomie sketche, setup(), loop() a *.cpp.</p>
+                        </div>
+                    </a>
+
+                    <a href="#sekce-3" class="group p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0">3</span>
+                        <div>
+                            <h2 class="font-bold text-sm text-slate-900 group-hover:text-teal-700">Datové typy, proměnná, konstanta</h2>
+                            <p class="text-xs text-slate-600 mt-0.5">Paměť RAM, AVR vs. ESP32, const vs. #define.</p>
+                        </div>
+                    </a>
+
+                    <a href="#sekce-4" class="group p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0">4</span>
+                        <div>
+                            <h2 class="font-bold text-sm text-slate-900 group-hover:text-teal-700">Řídící struktury</h2>
+                            <p class="text-xs text-slate-600 mt-0.5">Větvení, cykly a neblokující časování millis().</p>
+                        </div>
+                    </a>
+
+                    <a href="#sekce-5" class="group p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0">5</span>
+                        <div>
+                            <h2 class="font-bold text-sm text-slate-900 group-hover:text-teal-700">Příkazy pro I/O piny</h2>
+                            <p class="text-xs text-slate-600 mt-0.5">Digitální vstup/výstup, PULLUP, ADC a PWM.</p>
+                        </div>
+                    </a>
+
+                    <a href="#sekce-6" class="group p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0">6</span>
+                        <div>
+                            <h2 class="font-bold text-sm text-slate-900 group-hover:text-teal-700">Standardní funkce</h2>
+                            <p class="text-xs text-slate-600 mt-0.5">Časování, Serial, mapování a přerušení.</p>
+                        </div>
+                    </a>
+
+                    <a href="#sekce-7" class="group p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0">7</span>
+                        <div>
+                            <h2 class="font-bold text-sm text-slate-900 group-hover:text-teal-700">Uživatelské funkce</h2>
+                            <p class="text-xs text-slate-600 mt-0.5">Deklarace, parametry hodnotou vs. odkazem.</p>
+                        </div>
+                    </a>
+
+                    <a href="#sekce-8" class="group p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0">8</span>
+                        <div>
+                            <h2 class="font-bold text-sm text-slate-900 group-hover:text-teal-700">Použití knihoven</h2>
+                            <p class="text-xs text-slate-600 mt-0.5">Soubory .h/.cpp, #include a práce s objekty.</p>
+                        </div>
+                    </a>
+
+                    <a href="#sekce-9" class="group p-4 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-500 hover:bg-teal-50/40 transition flex items-start gap-3.5">
+                        <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center shrink-0">9</span>
+                        <div>
+                            <h2 class="font-bold text-sm text-slate-900 group-hover:text-teal-700">Vlastnosti a nastavení IDE</h2>
+                            <p class="text-xs text-slate-600 mt-0.5">Deska, COM port, Serial Plotter a PlatformIO.</p>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SEKCE 1: PROGRAMOVACÍ JAZYK
+         ===================================================================== -->
+    <section id="sekce-1" class="py-20 px-4 sm:px-6 bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto space-y-10">
+            
+            <!-- Záhlaví sekce -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-6">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">
+                        Podbod 01
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Programovací jazyk</h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-md">
+                    Jádro pro učení: základ je <strong>C/C++</strong>, kód se <strong>kompiluje</strong> a existují i další cesty.
+                </p>
+            </div>
+
+            <!-- 3 stručné záchytné body -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Karta 1 -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-teal-600 text-white font-mono font-bold flex items-center justify-center shadow-sm">
+                        C++
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">1. Jazyk C/C++ (Wiring)</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Základem je klasické <strong>C/C++</strong> doplněné o zjednodušující funkce <strong>Wiring</strong>.
+                    </p>
+                    <ul class="text-sm text-slate-700 space-y-1.5 pt-1 list-disc list-inside font-medium">
+                        <li>Přehledné příkazy pro hardware</li>
+                        <li>Podporuje i objekty z knihoven</li>
+                    </ul>
+                </div>
+
+                <!-- Karta 2 -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-sky-600 text-white font-mono font-bold flex items-center justify-center shadow-sm">
+                        BIN
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">2. Kompilace do strojáku</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Kód se před nahráním <strong>zkompiluje</strong> přímo do strojového kódu pro daný čip.
+                    </p>
+                    <ul class="text-sm text-slate-700 space-y-1.5 pt-1 list-disc list-inside font-medium">
+                        <li>Vysoká rychlost a přesný čas</li>
+                        <li>Malé nároky na paměť čipu</li>
+                    </ul>
+                </div>
+
+                <!-- Karta 3 -->
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 space-y-3">
+                    <div class="w-11 h-11 rounded-xl bg-slate-800 text-white font-mono font-bold flex items-center justify-center shadow-sm">
+                        ALT
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">3. Další možnosti v IoT</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Podle výkonu čipu a účelu se používají i jiné jazyky:
+                    </p>
+                    <ul class="text-sm text-slate-700 space-y-1.5 pt-1 list-disc list-inside font-medium">
+                        <li><strong>MicroPython:</strong> interpretovaný, jednodušší zápis, vyšší nároky</li>
+                        <li><strong>Čisté C:</strong> pro nízkoúrovňové programování a větší kontrolu nad hardwarem</li>
+                        <li><strong>Blokové programování:</strong> pro začátečníky a základní pochopení programování</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Rychlé tahákové srovnání do hlavy -->
+            <div class="rounded-2xl bg-slate-900 text-white p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+                <div class="space-y-1">
+                    <span class="text-xs font-mono uppercase tracking-wider text-teal-400 font-bold">Tahák na zkoušku</span>
+                    <h3 class="text-lg font-bold">Kompilace vs. Interpretace v jedné větě</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full md:w-auto text-xs sm:text-sm">
+                    <div class="rounded-xl bg-slate-800/90 border border-slate-700 px-4 py-3">
+                        <span class="font-bold text-teal-300">Kompilovaný (C/C++):</span> přeloží se předem → běží rychle a šetří paměť.
+                    </div>
+                    <div class="rounded-xl bg-slate-800/90 border border-slate-700 px-4 py-3">
+                        <span class="font-bold text-sky-300">Interpretovaný (MicroPython):</span> čte se za běhu → snazší zápis, větší nároky.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SEKCE 2: ZÁKLADNÍ STRUKTURA ZDROJOVÉHO KÓDU *.INO
+         ===================================================================== -->
+    <section id="sekce-2" class="py-20 px-4 sm:px-6 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto space-y-10">
+
+            <!-- Záhlaví sekce -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-6">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">
+                        Podbod 02
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Základní struktura zdrojového kódu *.ino</h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-md">
+                    Klikněte na blok v kódu nebo na tlačítko a zapamatujte si, co kdy běží.
+                </p>
+            </div>
+
+            <!-- Hlavní interaktivní rozvržení (vlevo teorie, vpravo kód) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+                <!-- LEVÝ SLOUPEC: Stručné vysvětlení -->
+                <div class="lg:col-span-5 space-y-4">
+                    
+                    <!-- Dynamická karta popisující vybraný blok -->
+                    <div class="rounded-2xl bg-white border-2 border-teal-500/40 p-6 shadow-sm transition-all">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span id="ino-badge" class="px-2.5 py-1 rounded-md bg-teal-50 text-teal-700 font-mono text-xs font-bold border border-teal-200">
+                                1. Knihovny a makra
+                            </span>
+                            <span class="text-xs text-slate-400">Vybraný blok</span>
+                        </div>
+                        <h3 id="ino-title" class="text-xl font-bold text-slate-900 mb-2">
+                            Vložení knihoven a definice konstant
+                        </h3>
+                        <p id="ino-desc" class="text-sm text-slate-600 leading-relaxed mb-3">
+                            Na začátku <code class="bg-slate-100 px-1 rounded">.ino</code> připojujeme knihovny (<code class="text-purple-700 font-semibold">#include</code>) a makra (<code class="text-purple-700 font-semibold">#define</code>).
+                        </p>
+                        <div id="ino-tip" class="p-3 rounded-xl bg-teal-50/70 border border-teal-200/70 text-xs text-teal-950">
+                            <strong>Klíčové slovo:</strong> Připraví si prostředí ještě před samotným překladem.
+                        </div>
+                    </div>
+
+                    <!-- Rychlé přepínače 5 částí -->
+                    <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
+                        <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Pořadí bloků v *.ino:</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-1.5">
+                            <button onclick="selectInoBlock(0)" id="ino-btn-0" class="text-left px-3.5 py-2 rounded-xl text-xs font-semibold bg-teal-600 text-white transition">
+                                1. Knihovny a makra (#include)
+                            </button>
+                            <button onclick="selectInoBlock(1)" id="ino-btn-1" class="text-left px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                                2. Globální proměnné a konstanty
+                            </button>
+                            <button onclick="selectInoBlock(2)" id="ino-btn-2" class="text-left px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                                3. void setup() – běží 1×
+                            </button>
+                            <button onclick="selectInoBlock(3)" id="ino-btn-3" class="text-left px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                                4. void loop() – běží pořád dokola
+                            </button>
+                            <button onclick="selectInoBlock(4)" id="ino-btn-4" class="text-left px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                                5. Vlastní funkce
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Krátký bod navíc: *.ino -> *.cpp -->
+                    <div class="rounded-2xl bg-sky-50/90 border border-sky-200 p-4 space-y-1.5">
+                        <h4 class="text-sm font-bold text-sky-950">
+                            Co udělá IDE na pozadí? (*.ino → *.cpp)
+                        </h4>
+                        <p class="text-xs text-sky-900/90 leading-relaxed">
+                            Arduino IDE převede <code class="font-bold">.ino</code> na <code class="font-bold">.cpp</code>, automaticky přidá <code class="font-bold">Arduino.h</code> a doplní potřebné deklarace funkcí (takže i funkce <code class="font-bold">vypis()</code> v ukázce může fungovat bez ruční deklarace). Funkce <code class="font-bold">main()</code> je součástí <strong>Arduino Core</strong>, nikoliv přímo převodníku souboru – uvnitř ní se zavolá jednou <code class="font-bold">setup()</code> a následně opakovaně <code class="font-bold">loop()</code>.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- PRAVÝ SLOUPEC: Jednoduchá ukázka *.ino -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-2xl bg-slate-900 text-slate-100 shadow-xl overflow-hidden border border-slate-800">
+                        <!-- Lišta editoru -->
+                        <div class="px-4 py-3 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                <span class="ml-2 text-xs font-mono text-slate-300">zaklad.ino</span>
+                            </div>
+                            <span class="text-[11px] font-mono text-teal-400 bg-teal-950/60 px-2 py-0.5 rounded border border-teal-800/60">
+                                Klikni na blok
+                            </span>
+                        </div>
+
+                        <!-- Kód rozdělený na 5 klikacích zón -->
+                        <div class="p-4 sm:p-6 font-mono text-xs sm:text-sm leading-relaxed space-y-2 overflow-x-auto">
+                            
+                            <!-- ZÓNA 0 -->
+                            <div onclick="selectInoBlock(0)" id="ino-code-0" class="code-block-interactive code-block-active p-3 rounded-lg cursor-pointer">
+                                <div class="text-slate-400">// 1. Knihovny a makra</div>
+                                <div><span class="text-purple-400">#include</span> <span class="text-emerald-300">&lt;Wire.h&gt;</span></div>
+                                <div><span class="text-purple-400">#define</span> LED_PIN <span class="text-amber-300">2</span></div>
+                            </div>
+
+                            <!-- ZÓNA 1 -->
+                            <div onclick="selectInoBlock(1)" id="ino-code-1" class="code-block-interactive p-3 rounded-lg cursor-pointer">
+                                <div class="text-slate-400">// 2. Globální proměnné a konstanty</div>
+                                <div><span class="text-sky-400">const int</span> SENZOR = <span class="text-amber-300">A0</span>;</div>
+                                <div><span class="text-sky-400">int</span> hodnota = <span class="text-amber-300">0</span>;</div>
+                            </div>
+
+                            <!-- ZÓNA 2 -->
+                            <div onclick="selectInoBlock(2)" id="ino-code-2" class="code-block-interactive p-3 rounded-lg cursor-pointer">
+                                <div class="text-slate-400">// 3. Jednorázové nastavení při startu</div>
+                                <div><span class="text-sky-400">void</span> <span class="text-teal-300 font-bold">setup</span>() {</div>
+                                <div class="pl-5 text-slate-300">Serial.begin(<span class="text-amber-300">9600</span>);</div>
+                                <div class="pl-5 text-slate-300">pinMode(LED_PIN, <span class="text-purple-300">OUTPUT</span>);</div>
+                                <div>}</div>
+                            </div>
+
+                            <!-- ZÓNA 3 -->
+                            <div onclick="selectInoBlock(3)" id="ino-code-3" class="code-block-interactive p-3 rounded-lg cursor-pointer">
+                                <div class="text-slate-400">// 4. Hlavní smyčka – běží pořád dokola</div>
+                                <div><span class="text-sky-400">void</span> <span class="text-teal-300 font-bold">loop</span>() {</div>
+                                <div class="pl-5 text-slate-300">hodnota = analogRead(SENZOR);</div>
+                                <div class="pl-5 text-slate-300">vypis(hodnota);</div>
+                                <div class="pl-5 text-slate-300">delay(<span class="text-amber-300">1000</span>);</div>
+                                <div>}</div>
+                            </div>
+
+                            <!-- ZÓNA 4 -->
+                            <div onclick="selectInoBlock(4)" id="ino-code-4" class="code-block-interactive p-3 rounded-lg cursor-pointer">
+                                <div class="text-slate-400">// 5. Vlastní funkce (deklaraci v .ino IDE obvykle doplní automaticky)</div>
+                                <div><span class="text-sky-400">void</span> <span class="text-amber-200">vypis</span>(<span class="text-sky-400">int</span> x) {</div>
+                                <div class="pl-5 text-slate-300">Serial.println(x);</div>
+                                <div>}</div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SEKCE 3: DATOVÉ TYPY, PROMĚNNÁ, KONSTANTA (KOMPLETNÍ ZPRACOVÁNÍ)
+         ===================================================================== -->
+    <section id="sekce-3" class="py-20 px-4 sm:px-6 bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto space-y-10">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-6">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">
+                        Podbod 03
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Datové typy, proměnná, konstanta</h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-md">
+                    Správná volba datového typu šetří omezenou paměť SRAM mikrokontroléru a předchází chybám přetečení.
+                </p>
+            </div>
+
+            <!-- Hlavní mřížka: Tabulka datových typů + Vysvětlení proměnných a konstant -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Tabulka datových typů (7 sloupců) -->
+                <div class="lg:col-span-7 space-y-4">
+                    <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+                        <div class="bg-slate-900 px-5 py-3.5 text-white text-sm font-semibold flex items-center justify-between">
+                            <span>Klíčové datové typy pro mikrokontroléry</span>
+                            <span class="text-xs font-mono text-teal-400">8-bit AVR vs. 32-bit ESP32</span>
+                        </div>
+                        <div class="overflow-x-auto bg-white">
+                            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                                <thead>
+                                    <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                                        <th class="py-3 px-4 font-semibold">Datový typ</th>
+                                        <th class="py-3 px-4 font-semibold">Paměť</th>
+                                        <th class="py-3 px-4 font-semibold">Rozsah hodnot a typické použití</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-slate-600">
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-mono font-bold text-teal-700">bool</td>
+                                        <td class="py-2.5 px-4 font-mono">obvykle 1 B</td>
+                                        <td class="py-2.5 px-4"><code class="bg-slate-100 px-1 rounded">true</code> (1) nebo <code class="bg-slate-100 px-1 rounded">false</code> (0) – logické stavy tlačítek a příznaků (standard C++ nezaručuje pevnou velikost jednoho bajtu).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-mono font-bold text-teal-700">byte / uint8_t</td>
+                                        <td class="py-2.5 px-4 font-mono">1 B</td>
+                                        <td class="py-2.5 px-4"><strong>0 až 255</strong> – ideální pro čísla pinů, jas PWM (0–255) nebo bajty komunikace.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-mono font-bold text-teal-700">int / int32_t</td>
+                                        <td class="py-2.5 px-4 font-mono">2 B / 4 B*</td>
+                                        <td class="py-2.5 px-4"><strong>Arduino Uno (16-bit):</strong> -32 768 až 32 767 (2 B).<br><strong>ESP32 / ARM (32-bit):</strong> ±2,14 mld. (4 B). Přesnou šířku zaručí <code class="bg-slate-100 px-1 rounded">int16_t</code> / <code class="bg-slate-100 px-1 rounded">int32_t</code>.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-mono font-bold text-teal-700">unsigned long</td>
+                                        <td class="py-2.5 px-4 font-mono">4 B</td>
+                                        <td class="py-2.5 px-4"><strong>0 až 4 294 967 295</strong> – bez znaménka, povinné pro ukládání času z <code class="bg-slate-100 px-1 rounded">millis()</code> (přeteče až za ~49,7 dne).</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-mono font-bold text-teal-700">float</td>
+                                        <td class="py-2.5 px-4 font-mono">4 B</td>
+                                        <td class="py-2.5 px-4">Desetinná čísla (přesnost 6–7 platných cifer), např. teplota <code class="bg-slate-100 px-1 rounded">24.65 °C</code>.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-mono font-bold text-teal-700">char / char[]</td>
+                                        <td class="py-2.5 px-4 font-mono">1 B / N B</td>
+                                        <td class="py-2.5 px-4">Jeden ASCII znak (<code class="bg-slate-100 px-1 rounded">'A'</code>) nebo statické pole znaků ukončené nulou (<code class="bg-slate-100 px-1 rounded">'\0'</code>). Bezpečné pro RAM.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-2.5 px-4 font-mono font-bold text-teal-700">String</td>
+                                        <td class="py-2.5 px-4 font-mono">Dynamická</td>
+                                        <td class="py-2.5 px-4">Objektový textový řetězec. Pohodlné spojování, ale na malých čipech (Uno) hrozí <strong>fragmentace paměti haldy (Heap)</strong>.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Modifikátory proměnných v IoT -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-indigo-700 bg-indigo-100 px-2 py-0.5 rounded">Modifikátor static</span>
+                            <h4 class="font-bold text-sm text-slate-900">Lokální proměnná s pamětí</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Deklaruje se uvnitř funkce, ale po jejím skončení <strong>nezanikne</strong> – uchová si svou hodnotu do dalšího zavolání funkce (např. počítadlo průchodů).
+                            </p>
+                        </div>
+                        <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded">Modifikátor volatile</span>
+                            <h4 class="font-bold text-sm text-slate-900">Ochrana při přerušení (ISR)</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">
+                                Přikazuje kompilátoru číst proměnnou vždy přímo z RAM (ne z registru procesoru). Povinné pro proměnné měněné uvnitř <strong>hardwarového přerušení</strong>.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pravý sloupec: Proměnná vs. const vs. #define + Ukázka kódu (5 sloupců) -->
+                <div class="lg:col-span-5 space-y-5">
+                    
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-3">
+                        <h3 class="text-lg font-bold text-slate-900">Proměnná vs. Konstanta vs. Makro</h3>
+                        <ul class="text-xs sm:text-sm text-slate-600 space-y-2.5">
+                            <li>
+                                <strong class="text-slate-900">Proměnná:</strong> Pojmenované místo v paměti SRAM, jehož hodnotu lze za běhu programu měnit.
+                            </li>
+                            <li>
+                                <strong class="text-teal-700">Konstanta (const):</strong> Konstantu nelze po inicializaci běžně měnit. Kompilátor ji může optimalizovat, případně uložit do paměti Flash místo RAM (nelze obecně tvrdit, že nezabírá žádnou RAM).
+                            </li>
+                            <li>
+                                <strong class="text-purple-700">Preprocesor (#define):</strong> Pouhá textová náhrada před kompilací. Nemá datový typ, nepíše se za ni středník a nepodléhá kontrole typů.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Ukázka kódu -->
+                    <div class="rounded-2xl bg-slate-900 text-slate-100 overflow-hidden shadow-lg border border-slate-800">
+                        <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 text-xs font-mono text-slate-400">
+                            datove_typy_ukazka.ino
+                        </div>
+                        <pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto"><code><span class="text-slate-400">// 1. Makro preprocesoru (bez typu a bez ';')</span>
+<span class="text-purple-400">#define</span> VERZE_FW <span class="text-emerald-300">"1.2.0"</span>
+
+<span class="text-slate-400">// 2. Konstanty (bezpečné, typově kontrolované)</span>
+<span class="text-purple-400">const</span> <span class="text-sky-400">uint8_t</span> PIN_TLACITKO = <span class="text-amber-300">2</span>;
+<span class="text-purple-400">const</span> <span class="text-sky-400">float</span> KOEFICIENT = <span class="text-amber-300">0.00488</span>;
+
+<span class="text-slate-400">// 3. Globální proměnné v RAM</span>
+<span class="text-sky-400">unsigned long</span> posledniCas = <span class="text-amber-300">0</span>;
+<span class="text-purple-400">volatile</span> <span class="text-sky-400">bool</span> preruseniNastalo = <span class="text-amber-300">false</span>;
+
+<span class="text-sky-400">void</span> <span class="text-teal-300">loop</span>() {
+  <span class="text-slate-400">// Uchová hodnotu mezi průchody smyčkou</span>
+  <span class="text-purple-400">static</span> <span class="text-sky-400">uint16_t</span> citacMereni = <span class="text-amber-300">0</span>;
+  citacMereni++;
+}</code></pre>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SEKCE 4: ŘÍDÍCÍ STRUKTURY (KOMPLETNÍ ZPRACOVÁNÍ)
+         ===================================================================== -->
+    <section id="sekce-4" class="py-20 px-4 sm:px-6 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto space-y-10">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-6">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">
+                        Podbod 04
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Řídící struktury</h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-md">
+                    Rozhodování na základě dat ze senzorů, opakování akcí a klíčový rozdíl mezi blokujícím a neblokujícím kódem v IoT.
+                </p>
+            </div>
+
+            <!-- 3 pilíře řídících struktur -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="rounded-2xl bg-white border border-slate-200 p-6 space-y-3 shadow-sm">
+                    <span class="text-xs font-mono font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded border border-teal-200">1. Větvení programu</span>
+                    <h3 class="text-lg font-bold text-slate-900">if / else if / else a switch</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Příkaz <code class="bg-slate-100 px-1 rounded">if</code> vyhodnocuje logické podmínky (např. překročení prahové teploty). Konstrukce <code class="bg-slate-100 px-1 rounded">switch-case</code> je ideální pro přehledné <strong>stavové automaty</strong> (režimy zařízení) – vyžaduje klíčové slovo <code class="font-bold text-rose-600">break</code>, jinak program propadne do další větve.
+                    </p>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-slate-200 p-6 space-y-3 shadow-sm">
+                    <span class="text-xs font-mono font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded border border-sky-200">2. Cykly (smyčky)</span>
+                    <h3 class="text-lg font-bold text-slate-900">for, while a do-while</h3>
+                    <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5 list-disc list-inside">
+                        <li><strong>for:</strong> známý počet opakování (průchod polem hodnot, bliknutí 5×).</li>
+                        <li><strong>while:</strong> podmínka se testuje na začátku (čekání na připojení k Wi-Fi).</li>
+                        <li><strong>do-while:</strong> tělo cyklu proběhne vždy alespoň jednou (test na konci).</li>
+                    </ul>
+                </div>
+
+                <div class="rounded-2xl bg-white border border-slate-200 p-6 space-y-3 shadow-sm">
+                    <span class="text-xs font-mono font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded border border-amber-200">3. Specifikum IoT</span>
+                    <h3 class="text-lg font-bold text-slate-900">Neblokující běh a Watchdog</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Funkce <code class="bg-slate-100 px-1 rounded">delay()</code> pozastaví vykonávání hlavního programu – zařízení během čekání nemůže běžně reagovat na další úkoly v <code class="bg-slate-100 px-1 rounded">loop()</code>, například na stisk tlačítka či síťové pakety. Procesor nemusí být úplně zastavený a některé systémové úlohy mohou dál běžet. Dlouhé cykly <code class="bg-slate-100 px-1 rounded">while</code> mohou rovněž brzdit smyčku; na ESP8266/ESP32 může zasáhnout <strong>Watchdog Timer (WDT)</strong> a čip restartovat. Řešením je časování pomocí <code class="font-bold text-teal-700">millis()</code>.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Srovnání blokujícího a neblokujícího kódu -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                
+                <!-- Špatně: Blokující kód -->
+                <div class="rounded-2xl bg-slate-900 text-slate-100 overflow-hidden border border-rose-500/40 shadow-md">
+                    <div class="px-4 py-2.5 bg-rose-950/60 border-b border-rose-900/60 flex items-center justify-between text-xs font-mono">
+                        <span class="text-rose-300 font-bold">✕ Blokující přístup (nevhodný pro multitasking)</span>
+                        <span class="text-rose-400">delay()</span>
+                    </div>
+                    <pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto"><code><span class="text-sky-400">void</span> <span class="text-teal-300">loop</span>() {
+  <span class="text-slate-400">// Pozastaví hlavní program – během čekání nereaguje na tlačítko</span>
+  digitalWrite(LED_PIN, HIGH);
+  <span class="text-rose-400 font-bold">delay(2000);</span> 
+  digitalWrite(LED_PIN, LOW);
+  <span class="text-rose-400 font-bold">delay(2000);</span>
+
+  <span class="text-slate-400">// Tlačítko se kontroluje jen jednou za 4 s!</span>
+  <span class="text-purple-400">if</span> (digitalRead(BTN) == LOW) {
+    spustAlarm();
+  }
+}</code></pre>
+                </div>
+
+                <!-- Správně: Neblokující kód -->
+                <div class="rounded-2xl bg-slate-900 text-slate-100 overflow-hidden border border-emerald-500/40 shadow-md">
+                    <div class="px-4 py-2.5 bg-emerald-950/60 border-b border-emerald-900/60 flex items-center justify-between text-xs font-mono">
+                        <span class="text-emerald-300 font-bold">✓ Neblokující přístup (doporučený standard)</span>
+                        <span class="text-emerald-400">millis()</span>
+                    </div>
+                    <pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto"><code><span class="text-sky-400">unsigned long</span> predchoziMillis = <span class="text-amber-300">0</span>;
+
+<span class="text-sky-400">void</span> <span class="text-teal-300">setup</span>() {
+  <span class="text-slate-400">// Pin LED_PIN musí být předem nastaven jako OUTPUT v setup()</span>
+  pinMode(LED_PIN, OUTPUT);
+}
+
+<span class="text-sky-400">void</span> <span class="text-teal-300">loop</span>() {
+  <span class="text-sky-400">unsigned long</span> ted = <span class="text-emerald-300 font-bold">millis()</span>;
+  <span class="text-purple-400">if</span> (ted - predchoziMillis &gt;= <span class="text-amber-300">2000</span>) {
+    predchoziMillis = ted;
+    digitalWrite(LED_PIN, !digitalRead(LED_PIN));
+  }
+  <span class="text-slate-400">// Tlačítko reaguje okamžitě tisíckrát za sekundu</span>
+  <span class="text-purple-400">if</span> (digitalRead(BTN) == LOW) spustAlarm();
+}</code></pre>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SEKCE 5: ZÁKLADNÍ PŘÍKAZY PRO PRÁCI S I/O PINY (KOMPLETNÍ ZPRACOVÁNÍ)
+         ===================================================================== -->
+    <section id="sekce-5" class="py-20 px-4 sm:px-6 bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto space-y-10">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-6">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">
+                        Podbod 05
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Základní příkazy pro práci s I/O piny</h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-md">
+                    Rozhraní mezi programem a fyzickým světem – čtení senzorů a ovládání akčních členů přes GPIO vývody.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- 3 karty rozdělené podle funkce (7 sloupců) -->
+                <div class="lg:col-span-7 space-y-5">
+                    
+                    <!-- Karta A: Konfigurace směru -->
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 font-mono">1. pinMode(pin, režim)</h3>
+                            <span class="text-xs font-semibold text-teal-700 bg-teal-100 px-2.5 py-0.5 rounded">Nastavení v setup()</span>
+                        </div>
+                        <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5">
+                            <li><code class="font-bold text-slate-900">OUTPUT</code> – nastaví pin jako digitální výstup; může nastavit logickou <code class="font-bold">HIGH</code> nebo <code class="font-bold">LOW</code>. Výstupní pin může proud dodávat i odvádět do země (např. ovládání LED, relé, tranzistoru) – proud a napětí jsou omezené parametry konkrétní desky.</li>
+                            <li><code class="font-bold text-slate-900">INPUT</code> – vysoká vstupní impedance; nezapojený pin „plave“ (chytá rušení z okolí).</li>
+                            <li><code class="font-bold text-teal-700">INPUT_PULLUP</code> – připojí vnitřní rezistor (~20–50 kΩ) k napájecímu napětí VCC. Tlačítko spínané proti zemi (GND) pak má v klidu stav <code class="font-bold">HIGH</code> a po stisku <code class="font-bold">LOW</code> (inverzní logika, bez nutnosti externího rezistoru).</li>
+                        </ul>
+                    </div>
+
+                    <!-- Karta B: Digitální I/O -->
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 font-mono">2. digitalWrite() a digitalRead()</h3>
+                            <span class="text-xs font-semibold text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded">Dvoustavová logika</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            <code class="font-bold text-slate-900">digitalWrite(pin, HIGH/LOW)</code> nastaví na výstupním pinu logickou úroveň odpovídající napájecímu napětí (<strong>5 V</strong> u Arduino Uno, <strong>3,3 V</strong> u ESP32) nebo <strong>0 V</strong> (GND).<br>
+                            <code class="font-bold text-slate-900">digitalRead(pin)</code> přečte napěťovou úroveň na vstupu a vrátí hodnotu <code class="font-bold">HIGH</code> (1) nebo <code class="font-bold">LOW</code> (0).
+                        </p>
+                    </div>
+
+                    <!-- Karta C: Analogový vstup (ADC) a PWM výstup -->
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-base sm:text-lg font-bold text-slate-900 font-mono">3. analogRead() a analogWrite()</h3>
+                            <span class="text-xs font-semibold text-indigo-700 bg-indigo-100 px-2.5 py-0.5 rounded">ADC & PWM modulace</span>
+                        </div>
+                        <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5">
+                            <li>
+                                <code class="font-bold text-slate-900">analogRead(pin)</code> – změří spojité napětí pomocí A/D převodníku (ADC). Rozlišení závisí na čipu: <strong>Arduino Uno (10-bit): 0–1023</strong> (krok ~4,88 mV); <strong>ESP32 (12-bit): 0–4095</strong> (krok ~0,8 mV).
+                            </li>
+                            <li>
+                                <code class="font-bold text-slate-900">analogWrite(pin, hodnota)</code> – negeneruje skutečné analogové napětí, ale <strong>PWM signál (pulzně šířkovou modulaci)</strong>. Rychlým spínáním mění <em>střídu (Duty Cycle)</em> a reguluje např. jas LED nebo otáčky motoru. <strong>Arduino Uno</strong> standardně používá rozsah <strong>0–255</strong>, u <strong>ESP32</strong> záleží rozsah na konfiguraci PWM a verzi Arduino Core – nelze obecně tvrdit, že všechny desky používají stejný rozsah.
+                            </li>
+                        </ul>
+                    </div>
+
+                </div>
+
+                <!-- Pravý sloupec: Praktická ukázka kódu (5 sloupců) -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-2xl bg-slate-900 text-slate-100 overflow-hidden shadow-lg border border-slate-800">
+                        <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 text-xs font-mono text-slate-400">
+                            io_stmivac_led.ino
+                        </div>
+                        <pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto"><code><span class="text-purple-400">const</span> <span class="text-sky-400">uint8_t</span> POT_PIN  = <span class="text-amber-300">A0</span>; <span class="text-slate-400">// Analogový vstup</span>
+<span class="text-purple-400">const</span> <span class="text-sky-400">uint8_t</span> LED_PWM  = <span class="text-amber-300">9</span>;  <span class="text-slate-400">// PWM výstup (~)</span>
+<span class="text-purple-400">const</span> <span class="text-sky-400">uint8_t</span> BTN_PIN  = <span class="text-amber-300">4</span>;  <span class="text-slate-400">// Tlačítko</span>
+
+<span class="text-sky-400">void</span> <span class="text-teal-300">setup</span>() {
+  pinMode(LED_PWM, <span class="text-purple-300">OUTPUT</span>);
+  <span class="text-slate-400">// Aktivace vnitřního pull-up rezistoru</span>
+  pinMode(BTN_PIN, <span class="text-purple-300">INPUT_PULLUP</span>);
+}
+
+<span class="text-sky-400">void</span> <span class="text-teal-300">loop</span>() {
+  <span class="text-slate-400">// Stisk tlačítka na GND = logická LOW</span>
+  <span class="text-purple-400">if</span> (digitalRead(BTN_PIN) == <span class="text-purple-300">LOW</span>) {
+    <span class="text-sky-400">int</span> adc = analogRead(POT_PIN); <span class="text-slate-400">// 0..1023</span>
+    <span class="text-sky-400">uint8_t</span> jas = adc / <span class="text-amber-300">4</span>;         <span class="text-slate-400">// 0..255</span>
+    analogWrite(LED_PWM, jas);
+  } <span class="text-purple-400">else</span> {
+    digitalWrite(LED_PWM, <span class="text-purple-300">LOW</span>);
+  }
+}</code></pre>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SEKCE 6: STANDARDNÍ FUNKCE (KOMPLETNÍ ZPRACOVÁNÍ)
+         ===================================================================== -->
+    <section id="sekce-6" class="py-20 px-4 sm:px-6 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto space-y-10">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-6">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">
+                        Podbod 06
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Standardní funkce</h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-md">
+                    Vestavěné funkce jádra Arduino/Wiring dostupné okamžitě bez nutnosti instalovat externí knihovny.
+                </p>
+            </div>
+
+            <!-- 4 kategorie standardních funkcí -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                
+                <!-- 1. Časování -->
+                <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm">
+                    <span class="text-xs font-bold text-teal-700 bg-teal-50 px-2.5 py-0.5 rounded">1. Časování</span>
+                    <h3 class="font-bold text-slate-900">Měření a prodlevy</h3>
+                    <ul class="text-xs text-slate-600 space-y-1.5">
+                        <li><code class="font-mono font-bold text-slate-800">delay(ms)</code> – pozastaví program na zadaný počet milisekund.</li>
+                        <li><code class="font-mono font-bold text-slate-800">delayMicroseconds(us)</code> – přesné krátké čekání (např. ultrazvukový senzor HC-SR04).</li>
+                        <li><code class="font-mono font-bold text-teal-700">millis()</code> / <code class="font-mono font-bold text-teal-700">micros()</code> – čas od zapnutí desky v ms / µs (neblokující).</li>
+                    </ul>
+                </div>
+
+                <!-- 2. Sériová komunikace -->
+                <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm">
+                    <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded">2. Sériová linka (UART)</span>
+                    <h3 class="font-bold text-slate-900">Komunikace s PC</h3>
+                    <ul class="text-xs text-slate-600 space-y-1.5">
+                        <li><code class="font-mono font-bold text-slate-800">Serial.begin(baud)</code> – inicializace rychlosti (např. 9600 nebo 115200 bps).</li>
+                        <li><code class="font-mono font-bold text-slate-800">Serial.print()</code> / <code class="font-mono font-bold text-slate-800">println()</code> – výpis textu/hodnot (s odřádkováním).</li>
+                        <li><code class="font-mono font-bold text-slate-800">Serial.available()</code> a <code class="font-mono font-bold text-slate-800">Serial.read()</code> – kontrola a čtení příchozích bajtů.</li>
+                    </ul>
+                </div>
+
+                <!-- 3. Matematika a mapování -->
+                <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm">
+                    <span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-0.5 rounded">3. Matematika & rozsah</span>
+                    <h3 class="font-bold text-slate-900">Přepočet hodnot</h3>
+                    <ul class="text-xs text-slate-600 space-y-1.5">
+                        <li><code class="font-mono font-bold text-indigo-700">map(val, zMin, zMax, doMin, doMax)</code> – lineární přepočet intervalu (např. ADC na procenta či úhel serva).</li>
+                        <li><code class="font-mono font-bold text-slate-800">constrain(x, min, max)</code> – ořízne hodnotu do povolených mezí.</li>
+                        <li><code class="font-mono font-bold text-slate-800">min()</code>, <code class="font-mono font-bold text-slate-800">max()</code>, <code class="font-mono font-bold text-slate-800">abs()</code>, <code class="font-mono font-bold text-slate-800">random()</code>.</li>
+                    </ul>
+                </div>
+
+                <!-- 4. Externí přerušení -->
+                <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm">
+                    <span class="text-xs font-bold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded">4. Přerušení (Interrupts)</span>
+                    <h3 class="font-bold text-slate-900">Rychlá reakce na událost</h3>
+                    <ul class="text-xs text-slate-600 space-y-1.5">
+                        <li><code class="font-mono font-bold text-rose-700">attachInterrupt(pin, ISR, režim)</code> – umožňuje rychle reagovat na určitou událost na vstupním pinu a spustí obslužnou funkci <strong>ISR</strong>. Funkce ISR by měla být co nejkratší a neměla by obsahovat zbytečně složité operace.</li>
+                        <li>Režimy: <code class="font-mono">RISING</code> (náběžná hrana), <code class="font-mono">FALLING</code> (sestupná hrana), <code class="font-mono">CHANGE</code>.</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Praktická ukázka kódu s map(), constrain() a Serial -->
+            <div class="rounded-2xl bg-slate-900 text-slate-100 overflow-hidden shadow-md border border-slate-800">
+                <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+                    <span>senzor_vlhkosti_pudy.ino</span>
+                    <span class="text-teal-400">Ukázka map(), constrain() a Serial</span>
+                </div>
+                <pre class="p-4 sm:p-5 font-mono text-xs sm:text-sm leading-relaxed overflow-x-auto"><code><span class="text-sky-400">void</span> <span class="text-teal-300">setup</span>() {
+  Serial.begin(<span class="text-amber-300">115200</span>); <span class="text-slate-400">// Nastavení sériové linky pro ladění</span>
+}
+
+<span class="text-sky-400">void</span> <span class="text-teal-300">loop</span>() {
+  <span class="text-sky-400">int</span> surovaHodnota = analogRead(<span class="text-amber-300">A0</span>); <span class="text-slate-400">// Hodnoty 850 a 320 jsou pouze ilustrativní – upravte podle kalibrace senzoru</span>
+
+  <span class="text-slate-400">// Přepočet rozsahu senzoru na 0 až 100 % vlhkosti</span>
+  <span class="text-sky-400">int</span> vlhkostProcenta = map(surovaHodnota, <span class="text-amber-300">850</span>, <span class="text-amber-300">320</span>, <span class="text-amber-300">0</span>, <span class="text-amber-300">100</span>);
+  
+  <span class="text-slate-400">// Oříznutí mimo rozsah (ochrana proti hodnotám např. -5 % nebo 108 %)</span>
+  vlhkostProcenta = constrain(vlhkostProcenta, <span class="text-amber-300">0</span>, <span class="text-amber-300">100</span>);
+
+  Serial.print(<span class="text-emerald-300">"Vlhkost pudy: "</span>);
+  Serial.print(vlhkostProcenta);
+  Serial.println(<span class="text-emerald-300">" %"</span>);
+  delay(<span class="text-amber-300">1000</span>);
+}</code></pre>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SEKCE 7: UŽIVATELSKÉ FUNKCE (KOMPLETNÍ ZPRACOVÁNÍ)
+         ===================================================================== -->
+    <section id="sekce-7" class="py-20 px-4 sm:px-6 bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto space-y-10">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-6">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">
+                        Podbod 07
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Uživatelské funkce</h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-md">
+                    Strukturování kódu do samostatných podprogramů pro vyšší čitelnost, znovupoužitelnost a snadné ladění.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Teorie uživatelských funkcí (5 sloupců) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-3">
+                        <h3 class="text-lg font-bold text-slate-900">Anatomie vlastní funkce</h3>
+                        <div class="p-3 rounded-xl bg-slate-900 text-teal-300 font-mono text-xs">
+                            návratový_typ nazevFunkce(typ param1, typ param2)
+                        </div>
+                        <ul class="text-xs sm:text-sm text-slate-600 space-y-2">
+                            <li>
+                                <strong class="text-slate-900">Procedura (void):</strong> Funkce nevrací žádnou hodnotu – pouze vykoná akci (např. <code class="bg-slate-200/70 px-1 rounded">zobrazNaDispleji()</code>).
+                            </li>
+                            <li>
+                                <strong class="text-teal-700">Funkce s návratovou hodnotou:</strong> Vypočítá nebo změří výsledek a předá ho zpět klíčovým slovem <code class="font-bold">return</code> (např. <code class="bg-slate-200/70 px-1 rounded">float ctiTeplotu()</code>).
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-2.5">
+                        <h3 class="text-base font-bold text-slate-900">Předávání parametrů: Hodnotou vs. Odkazem</h3>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            <strong>Hodnotou (by value):</strong> Funkce dostane jen <em>kopii</em> proměnné – její úprava uvnitř funkce nezmění původní proměnnou.<br>
+                            <strong>Odkazem (by reference, znak <code class="font-mono font-bold text-teal-700">&amp;</code>):</strong> Předání odkazem pomocí znaku <code class="font-mono font-bold text-teal-700">&amp;</code> umožňuje funkci pracovat přímo s původní proměnnou – funkce tak může změnit její hodnotu, která zůstane změněná i po návratu z funkce (umožňuje i vrátit z jedné funkce více výsledků najednou, např. teplotu a tlak).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Ukázka kódu: Čistý modulární návrh (7 sloupců) -->
+                <div class="lg:col-span-7">
+                    <div class="rounded-2xl bg-slate-900 text-slate-100 overflow-hidden shadow-lg border border-slate-800">
+                        <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+                            <span>uzivatelske_funkce.ino</span>
+                            <span class="text-teal-400">Návratová hodnota, void a reference (&amp;)</span>
+                        </div>
+                        <pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto"><code><span class="text-purple-400">const int</span> VENTILATOR_PIN = <span class="text-amber-300">5</span>;
+
+<span class="text-sky-400">void</span> <span class="text-teal-300">loop</span>() {
+  <span class="text-sky-400">float</span> teplota, tlak;
+  <span class="text-slate-400">// 1. Zavolání funkce s předáním odkazem (&amp;)</span>
+  nactiSenzory(teplota, tlak);
+
+  <span class="text-slate-400">// 2. Zavolání funkce s návratovou hodnotou</span>
+  <span class="text-purple-400">if</span> (jePrehrati(teplota, <span class="text-amber-300">35.0</span>)) {
+    spustChlazeni(); <span class="text-slate-400">// 3. Void procedura</span>
+  }
+}
+
+<span class="text-slate-400">// Funkce vrací logickou hodnotu (true/false)</span>
+<span class="text-sky-400">bool</span> <span class="text-amber-200">jePrehrati</span>(<span class="text-sky-400">float</span> aktualni, <span class="text-sky-400">float</span> limit) {
+  <span class="text-purple-400">return</span> (aktualni &gt; limit);
+}
+
+<span class="text-slate-400">// Předání odkazem (&amp;) zapíše výsledky přímo do proměnných v loop()</span>
+<span class="text-sky-400">void</span> <span class="text-amber-200">nactiSenzory</span>(<span class="text-sky-400">float</span> &amp;t, <span class="text-sky-400">float</span> &amp;p) {
+  t = analogRead(<span class="text-amber-300">A0</span>) * <span class="text-amber-300">0.05</span>;
+  p = <span class="text-amber-300">1013.25</span>;
+}
+
+<span class="text-slate-400">// Procedura bez návratové hodnoty</span>
+<span class="text-sky-400">void</span> <span class="text-amber-200">spustChlazeni</span>() {
+  digitalWrite(VENTILATOR_PIN, HIGH);
+}</code></pre>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SEKCE 8: POUŽITÍ KNIHOVEN (KOMPLETNÍ ZPRACOVÁNÍ)
+         ===================================================================== -->
+    <section id="sekce-8" class="py-20 px-4 sm:px-6 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto space-y-10">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200/80 pb-6">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">
+                        Podbod 08
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Použití knihoven</h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-md">
+                    Zapouzdření složitých komunikačních protokolů a ovladačů senzorů do přehledných objektů.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Levý sloupec: Struktura knihovny a způsoby vkládání (6 sloupců) -->
+                <div class="lg:col-span-6 space-y-4">
+                    
+                    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-2.5 shadow-sm">
+                        <h3 class="text-lg font-bold text-slate-900">Z čeho se skládá C/C++ knihovna?</h3>
+                        <ul class="text-xs sm:text-sm text-slate-600 space-y-1.5">
+                            <li>
+                                <code class="font-mono font-bold text-teal-700">.h</code> <strong>(hlavičkový soubor):</strong> Obvykle obsahuje deklarace tříd, funkcí a konstant, které můžeme v programu volat.
+                            </li>
+                            <li>
+                                <code class="font-mono font-bold text-sky-700">.cpp</code> <strong>(zdrojový soubor):</strong> Obvykle obsahuje jejich implementaci (vnitřní algoritmy, časování sběrnice I²C/SPI apod.).
+                            </li>
+                            <li>
+                                Rozdělení knihovny na <code class="font-mono font-bold text-slate-800">.h</code> a <code class="font-mono font-bold text-slate-800">.cpp</code> <strong>není povinné</strong> – některé knihovny mohou mít implementaci přímo v <code class="font-mono">.h</code> nebo používat jiné uspořádání.
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="rounded-2xl bg-white border border-slate-200 p-5 space-y-3 shadow-sm">
+                        <h3 class="text-base font-bold text-slate-900">Rozdíl zápisu direktivy #include</h3>
+                        <div class="space-y-2 text-xs sm:text-sm">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <code class="font-mono font-bold text-purple-700">#include &lt;DHT.h&gt;</code>
+                                <p class="text-xs text-slate-600 mt-1">Špičaté závorky – kompilátor hledá v systémových složkách IDE (knihovny nainstalované přes <strong>Správce knihoven</strong> nebo ze souboru <strong>.ZIP</strong>).</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <code class="font-mono font-bold text-teal-700">#include "secrets.h"</code>
+                                <p class="text-xs text-slate-600 mt-1">Uvozovky – kompilátor hledá nejprve přímo ve složce aktuálního projektu (vlastní pomocné soubory, např. SSID a heslo k Wi-Fi).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Pravý sloupec: 4 kroky použití knihovny v kódu (6 sloupců) -->
+                <div class="lg:col-span-6 space-y-4">
+                    <div class="rounded-2xl bg-slate-900 text-slate-100 overflow-hidden shadow-lg border border-slate-800">
+                        <div class="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+                            <span>pouziti_knihovny_dht.ino</span>
+                            <span class="text-teal-400">4 kroky práce s knihovnou</span>
+                        </div>
+                        <pre class="p-4 sm:p-5 font-mono text-xs leading-relaxed overflow-x-auto"><code><span class="text-slate-400">// KROK 1: Připojení hlavičkového souboru knihovny</span>
+<span class="text-purple-400">#include</span> <span class="text-emerald-300">&lt;DHT.h&gt;</span>
+
+<span class="text-slate-400">// KROK 2: Vytvoření instance (objektu) s parametry</span>
+<span class="text-sky-400">DHT</span> cidlo(<span class="text-amber-300">4</span>, DHT22); <span class="text-slate-400">// Pin D4, typ senzoru DHT22</span>
+
+<span class="text-sky-400">void</span> <span class="text-teal-300">setup</span>() {
+  Serial.begin(<span class="text-amber-300">9600</span>);
+  <span class="text-slate-400">// KROK 3: Inicializace knihovny metodou begin()</span>
+  cidlo.begin();
+}
+
+<span class="text-sky-400">void</span> <span class="text-teal-300">loop</span>() {
+  <span class="text-slate-400">// KROK 4: Čtení dat voláním metod objektu</span>
+  <span class="text-sky-400">float</span> teplota = cidlo.readTemperature();
+  <span class="text-sky-400">float</span> vlhkost = cidlo.readHumidity();
+
+  <span class="text-purple-400">if</span> (!isnan(teplota) &amp;&amp; !isnan(vlhkost)) {
+    Serial.println(teplota);
+    Serial.println(vlhkost);
+  }
+  delay(<span class="text-amber-300">2000</span>);
+}</code></pre>
+                    </div>
+
+                    <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 text-xs text-sky-900 leading-relaxed">
+                        <strong>Tip ke správě knihoven:</strong> V Arduino IDE používáme <em>Správce knihoven (Ctrl+Shift+I)</em>, který automaticky stahuje i závislosti. V profesionálním prostředí <strong>PlatformIO</strong> se knihovny zapisují deklarativně do souboru <code class="font-mono font-bold">platformio.ini</code> (<code class="font-mono">lib_deps</code>).
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SEKCE 9: VLASTNOSTI A NASTAVENÍ IDE (KOMPLETNÍ ZPRACOVÁNÍ)
+         ===================================================================== -->
+    <section id="sekce-9" class="py-20 px-4 sm:px-6 bg-white border-b border-slate-200">
+        <div class="max-w-6xl mx-auto space-y-10">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-100 pb-6">
+                <div>
+                    <span class="inline-block px-2.5 py-1 rounded-md bg-teal-100 text-teal-800 text-xs font-bold uppercase tracking-wider">
+                        Podbod 09
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Vlastnosti a nastavení IDE</h2>
+                </div>
+                <p class="text-slate-500 text-sm max-w-md">
+                    Vývojové prostředí (Integrated Development Environment) spojuje editor kódu, překladač a nástroje pro nahrání i ladění firmwaru.
+                </p>
+            </div>
+
+            <!-- 4 kroky nastavení před nahráním firmwaru -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center">1</span>
+                    <h3 class="font-bold text-slate-900">Výběr cílové desky</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        V menu <em>Nástroje → Vývojová deska</em> zvolíme přesný typ mikrokontroléru (např. Arduino Uno, ESP32 Dev Module). Podporu pro čipy ESP či RP2040 doinstalujeme přes <strong>Správce desek</strong> (pomocí JSON URL v Předvolbách).
+                    </p>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center">2</span>
+                    <h3 class="font-bold text-slate-900">Komunikační port</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        Výběr virtuálního sériového portu (<code class="bg-slate-200/70 px-1 rounded">COM3</code> ve Windows, <code class="bg-slate-200/70 px-1 rounded">/dev/ttyUSB0</code> v Linuxu). Pro komunikaci s deskou je nutný správný ovladač USB-UART převodníku (např. <strong>CH340</strong> nebo <strong>CP2102</strong>).
+                    </p>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center">3</span>
+                    <h3 class="font-bold text-slate-900">Parametry čipu a nahrání</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        U pokročilých desek (ESP32) nastavujeme <strong>Upload Speed</strong> (rychlost nahrávání, např. 921600 bps), frekvenci CPU a <strong>Partition Scheme</strong> (rozdělení Flash paměti pro program, OTA aktualizace a souborový systém).
+                    </p>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 space-y-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-teal-600 text-white font-bold text-sm flex items-center justify-center">4</span>
+                    <h3 class="font-bold text-slate-900">Kompilace a Bootloader</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        <strong>Ověřit (Verify):</strong> zkontroluje syntaxi, zkompiluje kód a vypíše obsazení paměti Flash a SRAM.<br>
+                        <strong>Nahrát (Upload):</strong> zapíše binární soubor přes zavaděč (<em>bootloader</em>) do Flash paměti čipu.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Dva bloky: Vestavěné nástroje Arduino IDE 2.x vs. VS Code + PlatformIO -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="rounded-2xl border border-slate-200 bg-slate-50 p-6 space-y-3">
+                    <h3 class="text-lg font-bold text-slate-900">Nástroje v Arduino IDE 2.x</h3>
+                    <ul class="text-xs sm:text-sm text-slate-600 space-y-2 list-disc list-inside">
+                        <li><strong>Sériový monitor (Serial Monitor):</strong> Textová konzole pro obousměrnou komunikaci. Vyžaduje nastavení stejné přenosové rychlosti (<em>Baud rate</em>) jako v <code class="bg-slate-200/70 px-1 rounded">Serial.begin()</code>.</li>
+                        <li><strong>Sériový plotr (Serial Plotter):</strong> Automaticky vykresluje číselné hodnoty ze sériové linky do živého grafu v reálném čase.</li>
+                        <li><strong>IntelliSense:</strong> Poskytuje automatické doplňování a nápovědu ke kódu.</li>
+                        <li><strong>Debugger:</strong> Umožňuje ladění programu; hardwarové krokování programu závisí na podpoře konkrétní desky a její konfiguraci.</li>
+                    </ul>
+                </div>
+
+                <div class="rounded-2xl border border-slate-200 bg-slate-900 text-slate-100 p-6 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg font-bold text-white">Profesionální alternativa: PlatformIO</h3>
+                        <span class="text-xs font-mono bg-teal-500/20 text-teal-300 px-2.5 py-1 rounded border border-teal-500/30">VS Code</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                        Pro rozsáhlé týmové IoT projekty se často používá editor <strong>Visual Studio Code</strong> s rozšířením <strong>PlatformIO</strong>.
+                    </p>
+                    <ul class="text-xs sm:text-sm text-slate-300 space-y-1.5 list-disc list-inside">
+                        <li>Izolovaná správa verzí knihoven a desek pro každý projekt zvlášť (<code class="text-teal-300">platformio.ini</code>).</li>
+                        <li>Podpora více frameworků současně (Arduino, ESP-IDF, Zephyr, STM32Cube).</li>
+                        <li>Snadná integrace se systémem <strong>Git</strong> a jednotkovými testy (Unit Testing).</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         SEKCE 10: INTERAKTIVNÍ LABORATOŘ & MINITESTÍK (9 OTÁZEK)
+         ===================================================================== -->
+    <section id="laborator" class="py-24 px-4 sm:px-6 bg-slate-100/80">
+        <div class="max-w-6xl mx-auto space-y-12">
+
+            <!-- Záhlaví laboratoře -->
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="inline-block px-3 py-1 rounded-full bg-teal-600 text-white text-xs font-bold uppercase tracking-wider">
+                    Praktická část prezentace
+                </span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900">Interaktivní laboratoř & Minitestík</h2>
+                <p class="text-slate-600 text-base">
+                    Vyzkoušejte si chování digitálního a PWM pinu naživo, sestavte kostru programu a ověřte si znalosti v krátkém kvízu.
+                </p>
+            </div>
+
+            <!-- Dvě miniaplikace vedle sebe -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+
+                <!-- MINIAPLIKACE 1: SIMULÁTOR GPIO & PWM PINU -->
+                <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+                    <div class="space-y-5">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">
+                                Miniaplikace 1 • GPIO & PWM Simulátor
+                            </span>
+                            <span class="text-xs font-mono text-slate-400">Pin D9 (PWM~)</span>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-slate-900">Vyzkoušej ovládání I/O pinu</h3>
+
+                        <!-- Ovládací prvky simulátoru -->
+                        <div class="space-y-4">
+                            <!-- 1. Výběr pinMode -->
+                            <div>
+                                <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">1. Režim pinu (pinMode):</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button onclick="setSimMode('OUTPUT')" id="sim-mode-OUTPUT" class="py-2 px-3 rounded-xl text-xs font-mono font-bold bg-teal-600 text-white transition">OUTPUT</button>
+                                    <button onclick="setSimMode('INPUT')" id="sim-mode-INPUT" class="py-2 px-3 rounded-xl text-xs font-mono font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">INPUT</button>
+                                    <button onclick="setSimMode('INPUT_PULLUP')" id="sim-mode-INPUT_PULLUP" class="py-2 px-3 rounded-xl text-xs font-mono font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">INPUT_PULLUP</button>
+                                </div>
+                            </div>
+
+                            <!-- 2. Ovládání pro OUTPUT -->
+                            <div id="sim-controls-output" class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">2. Digitální výstup (digitalWrite):</label>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <button onclick="setSimDigital(1)" class="py-2 px-3 rounded-xl text-xs font-mono font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition">HIGH (255)</button>
+                                        <button onclick="setSimDigital(0)" class="py-2 px-3 rounded-xl text-xs font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">LOW (0)</button>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold text-slate-600 mb-1">
+                                        <span>3. PWM regulace (analogWrite):</span>
+                                        <span class="font-mono text-teal-700"><span id="sim-pwm-val">180</span> / 255 (<span id="sim-pwm-pct">71</span> %)</span>
+                                    </div>
+                                    <input type="range" id="sim-pwm-slider" min="0" max="255" value="180" oninput="setSimPwm(this.value)" class="w-full accent-teal-600 cursor-pointer">
+                                </div>
+                            </div>
+
+                            <!-- 2b. Ovládání pro INPUT / INPUT_PULLUP -->
+                            <div id="sim-controls-input" class="hidden p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+                                <p class="text-xs text-slate-600" id="sim-input-desc">
+                                    Pin je nastaven jako vstup. Kliknutím simuluj stisk tlačítka připojeného proti zemi (GND).
+                                </p>
+                                <button onclick="toggleSimButton()" id="sim-btn-press" class="w-full py-2.5 rounded-xl bg-slate-800 text-white text-xs font-bold hover:bg-slate-700 transition">
+                                    Stisknout / uvolnit tlačítko na GND
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Vizuální LED dioda + PWM průběh -->
+                        <div class="p-4 rounded-2xl bg-slate-900 text-white flex items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <!-- Virtuální LED -->
+                                <div class="relative w-12 h-12 rounded-full bg-slate-800 border-2 border-slate-700 flex items-center justify-center">
+                                    <div id="sim-led-bulb" class="w-8 h-8 rounded-full bg-teal-400 transition-all duration-150" style="opacity: 0.75; box-shadow: 0 0 20px rgba(45, 212, 191, 0.8);"></div>
+                                </div>
+                                <div>
+                                    <div class="text-xs text-slate-400 font-mono">Stav hardwaru:</div>
+                                    <div id="sim-hw-status" class="text-sm font-bold text-teal-300">PWM Střída 71 % (~3.53 V)</div>
+                                </div>
+                            </div>
+                            <!-- Mini SVG průběh PWM -->
+                            <svg id="sim-pwm-wave" class="w-28 h-10 stroke-teal-400 fill-none" stroke-width="2" viewBox="0 0 100 30">
+                                <path id="sim-pwm-path" d="M0,25 L0,5 L35,5 L35,25 L50,25 L50,5 L85,5 L85,25 L100,25" />
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Živě generovaný kód -->
+                    <div class="rounded-xl bg-slate-950 p-3.5 font-mono text-xs text-slate-300 border border-slate-800 overflow-x-auto">
+                        <div class="text-slate-500 text-[11px] mb-1">// Vygenerovaný Arduino kód:</div>
+                        <pre id="sim-generated-code" class="text-emerald-300 leading-relaxed"></pre>
+                    </div>
+                </div>
+
+                <!-- MINIAPLIKACE 2: SKLÁDAČKA STRUKTURY *.INO -->
+                <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 shadow-sm flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 text-xs font-bold">
+                                Miniaplikace 2 • Skládačka *.ino
+                            </span>
+                            <button onclick="resetBuilder()" class="text-xs font-semibold text-slate-500 hover:text-slate-900 underline">
+                                Zamíchat znovu
+                            </button>
+                        </div>
+
+                        <h3 class="text-xl font-bold text-slate-900">Seřaď správně bloky programu</h3>
+                        <p class="text-xs sm:text-sm text-slate-600">
+                            Klikejte na bloky níže v pořadí, v jakém patří do validního souboru <code class="bg-slate-100 px-1 rounded">*.ino</code>.
+                        </p>
+
+                        <!-- Nabídka zamíchaných bloků -->
+                        <div id="builder-pool" class="grid grid-cols-1 gap-2">
+                            <!-- Generováno přes JS -->
+                        </div>
+
+                        <!-- Cílový editor -->
+                        <div class="space-y-1.5 pt-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Sestavený soubor:</span>
+                            <div id="builder-slots" class="min-h-[195px] rounded-xl bg-slate-900 p-3.5 font-mono text-xs text-slate-200 space-y-1.5 border border-slate-800">
+                                <!-- Generováno přes JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+                        <div id="builder-feedback" class="text-xs sm:text-sm font-semibold text-slate-600">
+                            Vybráno: 0 / 5 bloků
+                        </div>
+                        <button onclick="checkBuilder()" class="px-5 py-2.5 rounded-xl bg-teal-600 text-white text-xs sm:text-sm font-bold hover:bg-teal-700 transition shadow-sm shrink-0">
+                            Ověřit pořadí
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- =============================================================
+                 MINITESTÍK: 9 OTÁZEK (1 KE KAŽDÉMU PODBODU TÉMATU 23)
+                 ============================================================= -->
+            <div class="rounded-2xl bg-white border border-slate-200 p-6 sm:p-10 shadow-sm space-y-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-5">
+                    <div>
+                        <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">
+                            Závěrečný minitestík (9 otázek – 1 ke každému podbodu)
+                        </span>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mt-2">Ověřte si znalosti z celé prezentace</h3>
+                    </div>
+                    <button onclick="resetQuiz()" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 transition w-fit">
+                        Resetovat test
+                    </button>
+                </div>
+
+                <!-- Mřížka 9 otázek -->
+                <div id="quiz-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Generováno přes JS -->
+                </div>
+
+                <!-- Vyhodnocení testu -->
+                <div class="pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div id="quiz-result" class="text-sm sm:text-base font-bold text-slate-700">
+                        Vyberte odpovědi u všech 9 otázek a klikněte na vyhodnocení.
+                    </div>
+                    <button onclick="evaluateQuiz()" class="px-7 py-3 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-teal-600 transition shadow-sm shrink-0">
+                        Vyhodnotit minitestík
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         PATIČKA
+         ===================================================================== -->
+    <footer class="py-8 px-4 sm:px-6 bg-white border-t border-slate-200 text-xs sm:text-sm text-slate-500">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p><strong>23. Programování IoT zařízení</strong> • Týmová prezentace (Podbody 1–9)</p>
+            <a href="#uvod" class="text-teal-600 hover:text-teal-800 font-semibold">Zpět nahoru ↑</a>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIKA (Přehledně rozdělená do 4 bloků)
+         ===================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+           1. INDIKÁTOR PRŮBĚHU ČTENÍ V HORNÍ LIŠTĚ
+           ------------------------------------------------------------------- */
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+        });
+
+        /* -------------------------------------------------------------------
+           5. ZÁVĚREČNÝ MINITESTÍK (9 OTÁZEK – 1 KE KAŽDÉMU PODBODU + VYSVĚTLENÍ)
+           ------------------------------------------------------------------- */
+        const quizData = [
+            {
+                topic: "1. Programovací jazyk",
+                q: "1. Jaký je hlavní rozdíl mezi jazykem Arduino (C/C++) a MicroPythonem?",
+                options: [
+                    "Arduino kód se kompiluje do strojového kódu, MicroPython je interpretovaný na čipu",
+                    "MicroPython funguje pouze na 8-bitovém Arduinu Uno",
+                    "Arduino neumí pracovat s cykly a podmínkami"
+                ],
+                correct: 0,
+                explanation: "Arduino se překládá do binárního strojového kódu (.hex/.bin) s minimálními nároky na RAM, zatímco MicroPython vyžaduje interpret běžící přímo na čipu."
+            },
+            {
+                topic: "2. Struktura *.ino",
+                q: "2. Co udělá Arduino IDE se souborem *.ino těsně před samotnou kompilací?",
+                options: [
+                    "Nahraje ho jako prostý text přímo do paměti EEPROM",
+                    "Převede ho na *.cpp, připojí #include <Arduino.h> a doplní deklarace funkcí (main() je v Arduino Core)",
+                    "Přeloží ho do jazyka JavaScript"
+                ],
+                correct: 1,
+                explanation: "Arduino IDE převede .ino na .cpp, přidá Arduino.h a doplní deklarace funkcí. Funkce main() je součástí Arduino Core a volá jednou setup() a opakovaně loop()."
+            },
+            {
+                topic: "3. Datové typy",
+                q: "3. Který datový typ je nutný pro ukládání času z funkce millis()?",
+                options: [
+                    "byte (1 bajt, 0 až 255)",
+                    "int (na Arduino Uno pouze 2 bajty)",
+                    "unsigned long (4 bajty bez znaménka, 0 až ~4,29 mld.)"
+                ],
+                correct: 2,
+                explanation: "Typ int by na Arduinu Uno přetekl už za 32,7 sekundy. Unsigned long pojme hodnotu až na ~49,7 dne nepřetržitého běhu."
+            },
+            {
+                topic: "4. Řídící struktury",
+                q: "4. Co dělá funkce delay() v hlavním programu a proč se při reakci na tlačítko volí millis()?",
+                options: [
+                    "delay() pozastaví vykonávání hlavního programu, takže během čekání nereaguje na tlačítka v loop()",
+                    "delay() lze použít jen jednou v setup()",
+                    "millis() automaticky uspí procesor do režimu Deep Sleep"
+                ],
+                correct: 0,
+                explanation: "Funkce delay() pozastaví vykonávání hlavního programu a zařízení během čekání nemůže běžně reagovat na další úkoly v loop(); neblokující millis() to řeší lépe."
+            },
+            {
+                topic: "5. Příkazy pro I/O piny",
+                q: "5. Jaký stav přečte digitalRead() po stisku tlačítka na GND při režimu INPUT_PULLUP?",
+                options: [
+                    "HIGH (logická 1)",
+                    "LOW (logická 0)",
+                    "Vždy analogovou hodnotu 1023"
+                ],
+                correct: 1,
+                explanation: "Vnitřní pull-up rezistor drží pin v klidu na HIGH; stiskem tlačítka se pin spojí se zemí (GND), takže přečteme LOW."
+            },
+            {
+                topic: "6. Standardní funkce",
+                q: "6. K čemu slouží vestavěná funkce map(val, 0, 1023, 0, 100)?",
+                options: [
+                    "Vykreslí mapu Wi-Fi sítí v okolí",
+                    "Lineárně přepočítá hodnotu z rozsahu 0–1023 na rozsah 0–100",
+                    "Uloží proměnnou do paměti Flash"
+                ],
+                correct: 1,
+                explanation: "Funkce map() provádí trojčlenku (lineární škálování), typicky převod hodnoty z 10-bitového ADC převodníku na procenta či úhel."
+            },
+            {
+                topic: "7. Uživatelské funkce",
+                q: "7. Co znamená znak & před názvem parametru funkce – např. void cti(float &t)?",
+                options: [
+                    "Předání parametru odkazem – funkce upravuje přímo původní proměnnou, která zůstane změněná i po návratu",
+                    "Parametr je nepovinný",
+                    "Funkce provede bitový součin AND"
+                ],
+                correct: 0,
+                explanation: "Předání odkazem (pomocí &) umožňuje funkci pracovat přímo s původní proměnnou a změnit její hodnotu tak, že změna zůstane i po návratu z funkce."
+            },
+            {
+                topic: "8. Použití knihoven",
+                q: "8. Jaký je rozdíl mezi #include <Knihovna.h> a #include \"soubor.h\"?",
+                options: [
+                    "Žádný, jde jen o estetický rozdíl",
+                    "Špičaté závorky hledají v systémových složkách knihoven IDE, uvozovky nejprve ve složce projektu",
+                    "Uvozovky slouží pouze pro knihovny napsané v Pythonu"
+                ],
+                correct: 1,
+                explanation: "Uvozovky se používají pro lokální soubory přímo u vašeho sketche (např. konfigurační soubor s hesly), špičaté závorky pro nainstalované knihovny."
+            },
+            {
+                topic: "9. Vlastnosti a nastavení IDE",
+                q: "9. Co musíme v Arduino IDE nastavit, aby Sériový monitor nevypisoval nesmyslné znaky?",
+                options: [
+                    "Stejnou přenosovou rychlost (Baud rate), jaká je zadaná v Serial.begin()",
+                    "Tmavý motiv editoru",
+                    "Velikost písma na 14 px"
+                ],
+                correct: 0,
+                explanation: "Pokud program vysílá rychlostí 115200 bps a Sériový monitor přijímá rychlostí 9600 bps, dojde k nesouladu časování bitů a zobrazení nesmyslů."
+            }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+            quizData.forEach((item, qIdx) => {
+                const card = document.createElement('div');
+                card.id = `q-card-${qIdx}`;
+                card.className = 'p-5 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col justify-between space-y-3 transition';
+
+                let optsHtml = '';
+                item.options.forEach((opt, oIdx) => {
+                    optsHtml += `
+                        <label class="flex items-start gap-2.5 p-2 rounded-xl hover:bg-white cursor-pointer text-xs text-slate-700 transition">
+                            <input type="radio" name="quiz-q-${qIdx}" value="${oIdx}" class="mt-0.5 w-4 h-4 text-teal-600 focus:ring-teal-500 border-slate-300 shrink-0">
+                            <span>${opt}</span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="space-y-2.5">
+                        <span class="inline-block text-[11px] font-mono font-bold text-teal-700 bg-teal-50 px-2 py-0.5 rounded border border-teal-200/70">${item.topic}</span>
+                        <div class="font-bold text-sm text-slate-900 leading-snug">${item.q}</div>
+                        <div class="space-y-1">${optsHtml}</div>
+                    </div>
+                    <div id="q-exp-${qIdx}" class="hidden pt-2.5 border-t border-slate-200/80 text-xs text-slate-600 leading-relaxed"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function evaluateQuiz() {
+            let score = 0;
+            let answered = 0;
+
+            quizData.forEach((item, qIdx) => {
+                const checked = document.querySelector(`input[name="quiz-q-${qIdx}"]:checked`);
+                const card = document.getElementById(`q-card-${qIdx}`);
+                const expEl = document.getElementById(`q-exp-${qIdx}`);
+                card.classList.remove('border-emerald-500', 'bg-emerald-50/40', 'border-rose-500', 'bg-rose-50/40');
+
+                if (checked) {
+                    answered++;
+                    const isCorrect = parseInt(checked.value) === item.correct;
+                    if (isCorrect) {
+                        score++;
+                        card.classList.add('border-emerald-500', 'bg-emerald-50/40');
+                        expEl.innerHTML = `<span class="font-bold text-emerald-700">✓ Správně:</span> ${item.explanation}`;
+                    } else {
+                        card.classList.add('border-rose-500', 'bg-rose-50/40');
+                        expEl.innerHTML = `<span class="font-bold text-rose-700">✕ Vysvětlení:</span> ${item.explanation}`;
+                    }
+                    expEl.classList.remove('hidden');
+                }
+            });
+
+            const resEl = document.getElementById('quiz-result');
+            if (answered < quizData.length) {
+                resEl.innerHTML = `<span class="text-amber-600">Odpovězte prosím na všechny otázky (${answered} / ${quizData.length}).</span>`;
+            } else {
+                const msg = score === quizData.length ? 'Perfektní výsledek!' : (score >= 6 ? 'Velmi dobrá znalost tématu!' : 'Doporučujeme projít vysvětlení u jednotlivých karet.');
+                resEl.innerHTML = `<span class="text-slate-900">Skóre: <span class="text-teal-700">${score} z ${quizData.length}</span> správně — ${msg}</span>`;
+            }
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quiz-result').textContent = 'Vyberte odpovědi u všech 9 otázek a klikněte na vyhodnocení.';
+        }
+
+        /* -------------------------------------------------------------------
+           2. INTERAKTIVNÍ PRŮVODCE STRUKTUROU *.INO
+           ------------------------------------------------------------------- */
+        const inoBlocksInfo = [
+            {
+                badge: "1. Knihovny a makra",
+                title: "Vložení knihoven a definice konstant",
+                desc: "Na začátku .ino připojujeme knihovny (#include) a makra (#define).",
+                tip: "Klíčové slovo: Připraví si prostředí ještě před samotným překladem."
+            },
+            {
+                badge: "2. Globální proměnné",
+                title: "Proměnné a konstanty viditelné všude",
+                desc: "Jsou napsané mimo setup() a loop(), takže k nim může každá funkce v souboru.",
+                tip: "Klíčové slovo: U čísel pinů dáváme raději const, ať se omylem nezmění."
+            },
+            {
+                badge: "3. void setup() – 1×",
+                title: "Jednorázové nastavení po zapnutí",
+                desc: "Spustí se jen jednou při startu nebo resetu. Nastavují se piny, sériová linka a čidla.",
+                tip: "Klíčové slovo: void znamená, že funkce po doběhnutí nic nevrací."
+            },
+            {
+                badge: "4. void loop() – dokola",
+                title: "Hlavní nekonečná smyčka programu",
+                desc: "Po setup() běží pořád dokola – čte vstupy, rozhoduje a ovládá výstupy.",
+                tip: "Klíčové slovo: Dlouhé delay() brzí zbytek programu."
+            },
+            {
+                badge: "5. Vlastní funkce",
+                title: "Rozdělení kódu na přehledné části",
+                desc: "Pomáhají udržet loop() stručnou a umožňují stejnou činnost volat z více míst. Arduino IDE obvykle automaticky doplní deklaraci funkcí, takže ukázka v .ino může fungovat i bez ruční deklarace.",
+                tip: "Klíčové slovo: Lepší přehlednost a snadnější opravy."
+            }
+        ];
+
+        function selectInoBlock(idx) {
+            const info = inoBlocksInfo[idx];
+            document.getElementById('ino-badge').textContent = info.badge;
+            document.getElementById('ino-title').textContent = info.title;
+            document.getElementById('ino-desc').textContent = info.desc;
+            document.getElementById('ino-tip').innerHTML = `<strong>${info.tip.split(':')[0]}:</strong>${info.tip.split(':')[1]}`;
+
+            for (let i = 0; i < 5; i++) {
+                const codeEl = document.getElementById(`ino-code-${i}`);
+                const btnEl = document.getElementById(`ino-btn-${i}`);
+                if (i === idx) {
+                    codeEl.classList.add('code-block-active');
+                    btnEl.classList.remove('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+                    btnEl.classList.add('bg-teal-600', 'text-white');
+                } else {
+                    codeEl.classList.remove('code-block-active');
+                    btnEl.classList.remove('bg-teal-600', 'text-white');
+                    btnEl.classList.add('bg-slate-100', 'text-slate-700', 'hover:bg-slate-200');
+                }
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           3. MINIAPLIKACE 1: SIMULÁTOR GPIO & PWM PINU
+           ------------------------------------------------------------------- */
+        let simState = {
+            mode: 'OUTPUT',
+            pwm: 180,
+            buttonPressed: false
+        };
+
+        function setSimMode(mode) {
+            simState.mode = mode;
+            ['OUTPUT', 'INPUT', 'INPUT_PULLUP'].forEach(m => {
+                const btn = document.getElementById(`sim-mode-${m}`);
+                if (m === mode) {
+                    btn.className = 'py-2 px-3 rounded-xl text-xs font-mono font-bold bg-teal-600 text-white transition';
+                } else {
+                    btn.className = 'py-2 px-3 rounded-xl text-xs font-mono font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+                }
+            });
+
+            if (mode === 'OUTPUT') {
+                document.getElementById('sim-controls-output').classList.remove('hidden');
+                document.getElementById('sim-controls-input').classList.add('hidden');
+            } else {
+                document.getElementById('sim-controls-output').classList.add('hidden');
+                document.getElementById('sim-controls-input').classList.remove('hidden');
+                document.getElementById('sim-input-desc').textContent = mode === 'INPUT_PULLUP'
+                    ? 'Vnitřní pull-up rezistor drží pin v logické 1 (HIGH). Stiskem tlačítka na GND pin uzemníš na 0 (LOW).'
+                    : 'Čistý vstup bez pull-up rezistoru. Při rozpojeném tlačítku hrozí tzv. plovoucí stav (náhodné rušení)!';
+            }
+            updateSimulatorUI();
+        }
+
+        function setSimDigital(high) {
+            simState.pwm = high ? 255 : 0;
+            document.getElementById('sim-pwm-slider').value = simState.pwm;
+            updateSimulatorUI();
+        }
+
+        function setSimPwm(val) {
+            simState.pwm = parseInt(val);
+            updateSimulatorUI();
+        }
+
+        function toggleSimButton() {
+            simState.buttonPressed = !simState.buttonPressed;
+            updateSimulatorUI();
+        }
+
+        function updateSimulatorUI() {
+            const ledBulb = document.getElementById('sim-led-bulb');
+            const statusText = document.getElementById('sim-hw-status');
+            const codeBox = document.getElementById('sim-generated-code');
+            const pwmPath = document.getElementById('sim-pwm-path');
+
+            if (simState.mode === 'OUTPUT') {
+                const pct = Math.round((simState.pwm / 255) * 100);
+                const volts = ((simState.pwm / 255) * 5).toFixed(2);
+                document.getElementById('sim-pwm-val').textContent = simState.pwm;
+                document.getElementById('sim-pwm-pct').textContent = pct;
+
+                const opacity = Math.max(0.08, simState.pwm / 255);
+                ledBulb.style.opacity = opacity;
+                ledBulb.style.boxShadow = simState.pwm > 10 ? `0 0 ${Math.round(pct / 4)}px rgba(45, 212, 191, 0.9)` : 'none';
+                statusText.textContent = `PWM Střída ${pct} % (~${volts} V)`;
+
+                // Vykreslení PWM obdélníku
+                const w = Math.max(2, Math.round((simState.pwm / 255) * 46));
+                if (simState.pwm === 0) {
+                    pwmPath.setAttribute('d', 'M0,25 L100,25');
+                } else if (simState.pwm === 255) {
+                    pwmPath.setAttribute('d', 'M0,5 L100,5');
+                } else {
+                    pwmPath.setAttribute('d', `M0,25 L0,5 L${w},5 L${w},25 L50,25 L50,5 L${50 + w},5 L${50 + w},25 L100,25`);
+                }
+
+                const actionLine = (simState.pwm === 0 || simState.pwm === 255)
+                    ? `digitalWrite(9, ${simState.pwm === 255 ? 'HIGH' : 'LOW'});`
+                    : `analogWrite(9, ${simState.pwm}); // Střída ${pct} %`;
+
+                codeBox.textContent = `void setup() {\n  pinMode(9, OUTPUT);\n}\nvoid loop() {\n  ${actionLine}\n}`;
+            } else {
+                // INPUT nebo INPUT_PULLUP
+                let logicState = 'LOW';
+                if (simState.mode === 'INPUT_PULLUP') {
+                    logicState = simState.buttonPressed ? 'LOW (Stisknuto)' : 'HIGH (Klidový stav)';
+                    ledBulb.style.opacity = simState.buttonPressed ? '0.1' : '0.85';
+                    pwmPath.setAttribute('d', simState.buttonPressed ? 'M0,25 L100,25' : 'M0,5 L100,5');
+                } else {
+                    logicState = simState.buttonPressed ? 'LOW (Uzemněno)' : 'FLOATING (Neurčitý stav!)';
+                    ledBulb.style.opacity = simState.buttonPressed ? '0.1' : '0.45';
+                    pwmPath.setAttribute('d', simState.buttonPressed ? 'M0,25 L100,25' : 'M0,15 L20,8 L40,22 L60,10 L80,20 L100,15');
+                }
+                statusText.textContent = `digitalRead(9) → ${logicState}`;
+                codeBox.textContent = `void setup() {\n  pinMode(9, ${simState.mode});\n}\nvoid loop() {\n  int stav = digitalRead(9);\n}`;
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           4. MINIAPLIKACE 2: SKLÁDAČKA STRUKTURY *.INO (5 BLOKŮ)
+           ------------------------------------------------------------------- */
+        const builderBlocks = [
+            { id: 1, code: "#include <Wire.h>", desc: "1. Připojení knihoven" },
+            { id: 2, code: "const int PIN_LED = 2;", desc: "2. Globální konstanty/proměnné" },
+            { id: 3, code: "void setup() { pinMode(PIN_LED, OUTPUT); }", desc: "3. Inicializace (1x)" },
+            { id: 4, code: "void loop() { blikni(); }", desc: "4. Hlavní nekonečná smyčka" },
+            { id: 5, code: "void blikni() { ... }", desc: "5. Vlastní pomocná funkce" }
+        ];
+
+        let shuffledBuilder = [];
+        let chosenBuilder = [];
+
+        function initBuilder() {
+            shuffledBuilder = [...builderBlocks].sort(() => Math.random() - 0.5);
+            chosenBuilder = [];
+            renderBuilder();
+        }
+
+        function renderBuilder() {
+            const poolEl = document.getElementById('builder-pool');
+            const slotsEl = document.getElementById('builder-slots');
+            const feedbackEl = document.getElementById('builder-feedback');
+
+            poolEl.innerHTML = '';
+            shuffledBuilder.forEach(item => {
+                const used = chosenBuilder.some(c => c.id === item.id);
+                const btn = document.createElement('button');
+                btn.disabled = used;
+                btn.onclick = () => {
+                    chosenBuilder.push(item);
+                    renderBuilder();
+                };
+                btn.className = used
+                    ? 'px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-100 text-slate-400 font-mono text-xs text-left opacity-50 cursor-not-allowed'
+                    : 'px-3.5 py-2 rounded-xl border border-slate-300 bg-white hover:border-teal-500 hover:bg-teal-50/60 text-slate-800 font-mono text-xs text-left shadow-sm transition cursor-pointer';
+                btn.textContent = item.code;
+                poolEl.appendChild(btn);
+            });
+
+            if (chosenBuilder.length === 0) {
+                slotsEl.innerHTML = `<div class="text-slate-500 italic text-xs py-16 text-center">Klikni na první blok kódu výše...</div>`;
+            } else {
+                slotsEl.innerHTML = '';
+                chosenBuilder.forEach((item, idx) => {
+                    const row = document.createElement('div');
+                    row.className = 'flex items-center justify-between px-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700';
+                    row.innerHTML = `<span class="text-teal-300"><span class="text-slate-500 mr-2">${idx + 1}.</span>${item.code}</span><span class="text-[11px] font-sans text-slate-400">${item.desc}</span>`;
+                    slotsEl.appendChild(row);
+                });
+            }
+
+            feedbackEl.innerHTML = `Vybráno: <span class="text-slate-900 font-bold">${chosenBuilder.length}</span> / 5 bloků`;
+        }
+
+        function resetBuilder() {
+            initBuilder();
+        }
+
+        function checkBuilder() {
+            const feedbackEl = document.getElementById('builder-feedback');
+            if (chosenBuilder.length < 5) {
+                feedbackEl.innerHTML = `<span class="text-amber-600">Vyber nejprve všech 5 bloků!</span>`;
+                return;
+            }
+            const ok = chosenBuilder.every((item, idx) => item.id === idx + 1);
+            feedbackEl.innerHTML = ok
+                ? `<span class="text-emerald-600">✓ Skvěle! Struktura *.ino je naprosto správně.</span>`
+                : `<span class="text-rose-600">✕ Pořadí nesedí. Klikni na „Zamíchat znovu“ a zkus to opravit.</span>`;
+        }
+
+        // Startovní inicializace všech interaktivních prvků
+        window.onload = function() {
+            updateSimulatorUI();
+            initBuilder();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>
